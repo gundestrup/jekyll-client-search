@@ -82,6 +82,10 @@ module Jekyll
         baseurl.empty? ? "" : "/#{baseurl}"
       end
 
+      # Unlike ScriptTags consumers, these stay synchronous on purpose: the
+      # documented customization pattern is an inline
+      # `ClientSearchRelated.run({...})` call right after the script tags,
+      # which would run before a deferred client-search-related.js.
       def build_scripts(prefix)
         return "" unless @include_scripts
 

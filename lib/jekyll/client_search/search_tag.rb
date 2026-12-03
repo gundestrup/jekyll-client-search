@@ -80,14 +80,14 @@ module Jekyll
       def embedder_scripts(configuration, prefix)
         return [] unless semantic_with_embedder?(configuration)
 
-        scripts = ["<script src=\"#{prefix}/assets/search-embedder-config.js\"></script>"]
+        scripts = ["<script src=\"#{prefix}/assets/search-embedder-config.js\" defer></script>"]
         embedder_asset = configuration.query_embedder_asset
         # simplecov:disable branch
         # Defensive guard: semantic_with_embedder? already excludes the "none"
         # type, and both "transformers" and "ollama_api" always return an asset.
         # This branch is unreachable with current embedder types but protects
         # against future types that may have no script asset.
-        scripts << "<script src=\"#{prefix}/#{embedder_asset}\"></script>" if embedder_asset
+        scripts << "<script src=\"#{prefix}/#{embedder_asset}\" defer></script>" if embedder_asset
         # simplecov:enable branch
         scripts
       end

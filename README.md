@@ -1075,10 +1075,10 @@ The sections below show the manual `<script>` setup for each engine.
 <div id="search-status" aria-live="polite"></div>
 <div id="search-results"></div>
 <script src="https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.min.js"
-        crossorigin="anonymous"></script>
-<script src="/assets/search-runtime-config.js"></script>
-<script src="/assets/client-search-base.js"></script>
-<script src="/assets/adapters/minisearch.js"></script>
+        crossorigin="anonymous" defer></script>
+<script src="/assets/search-runtime-config.js" defer></script>
+<script src="/assets/client-search-base.js" defer></script>
+<script src="/assets/adapters/minisearch.js" defer></script>
 ```
 
 ### ElasticLunr
@@ -1091,10 +1091,10 @@ The sections below show the manual `<script>` setup for each engine.
 <div id="search-status" aria-live="polite"></div>
 <div id="search-results"></div>
 <script src="https://cdn.jsdelivr.net/npm/elasticlunr@0.9.5/elasticlunr.min.js"
-        crossorigin="anonymous"></script>
-<script src="/assets/search-runtime-config.js"></script>
-<script src="/assets/client-search-base.js"></script>
-<script src="/assets/adapters/elasticlunr.js"></script>
+        crossorigin="anonymous" defer></script>
+<script src="/assets/search-runtime-config.js" defer></script>
+<script src="/assets/client-search-base.js" defer></script>
+<script src="/assets/adapters/elasticlunr.js" defer></script>
 ```
 
 ### Semantic
@@ -1105,11 +1105,11 @@ only while Jekyll builds the document vectors. The first query downloads the
 q8 browser model (about 325 MB for EmbeddingGemma); the browser caches it.
 
 ```html
-<script src="/assets/search-runtime-config.js"></script>
-<script src="/assets/search-embedder-config.js"></script>
-<script src="/assets/query-embedders/transformers.js"></script>
-<script src="/assets/client-search-base.js"></script>
-<script src="/assets/adapters/semantic.js"></script>
+<script src="/assets/search-runtime-config.js" defer></script>
+<script src="/assets/search-embedder-config.js" defer></script>
+<script src="/assets/query-embedders/transformers.js" defer></script>
+<script src="/assets/client-search-base.js" defer></script>
+<script src="/assets/adapters/semantic.js" defer></script>
 ```
 
 The default library is loaded from jsDelivr and the model from Hugging Face.
