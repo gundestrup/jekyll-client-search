@@ -1,9 +1,16 @@
 # Changelog
 
-## Unreleased
+## 0.5.2 — 2026-12-03
 
 ### Changed
 
+- `{% search_form %}` and `{% search_dropdown %}` now emit `<script defer>`
+  tags — runtime scripts no longer block HTML parsing. Deferred scripts
+  execute in document order after parsing, keeping the engine → runtime
+  config → shared → tag → adapter chain intact and guaranteeing the DOM is
+  ready when adapters self-invoke. `{% related_articles %}` scripts stay
+  synchronous so the documented inline `ClientSearchRelated.run({...})`
+  customization pattern keeps working.
 - npm dev-deps: `markdownlint-cli2` 0.24.0 → 0.24.2, `eslint` ~10.14.0 →
   ~10.15.0.
 - `jsdom` test-environment bump ^30.1.3 → ^31.0.1 — v31 breaking areas
@@ -14,6 +21,9 @@
   1.92.3 (plus transitive: `infobar` 0.17.0, `complex_config` 0.28.0,
   `excon` 1.12.0, `kramdown` 2.6.1, `parser` 3.3.14.0, `prism` 2.1.0).
 - Development Ruby pin bumped to 3.4.13 (CVE-2026-132825); `ruby/setup-ruby` bumped to v1.343.0.
+- npm override: `cross-spawn` ^7.1.0 — fixes GHSA-ghv9-86vm-4v8m
+  (critical, Windows command injection), a transitive eslint dep pinned to
+  ^7.0.6.
 
 ## 0.5.1 — 2026-11-10
 
