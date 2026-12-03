@@ -13,7 +13,7 @@ group :development, :test do
 end
 
 group :development do
-  gem "rubocop", "~> 1.91"
+  gem "rubocop", "~> 1.93"
   gem "rubocop-rspec", "~> 3.10"
 end
 
