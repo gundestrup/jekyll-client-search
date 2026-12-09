@@ -20,7 +20,7 @@
   "devDependencies": {
     "elasticlunr": "0.9.5",
     "eslint": "~10.16.0",
-    "globals": "^17.14.0",
+    "globals": "^17.15.0",
     "jsdom": "^31.0.1",
     "markdownlint-cli2": "0.24.2",
     "minisearch": "7.2.0"
