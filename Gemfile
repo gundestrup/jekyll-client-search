@@ -7,7 +7,7 @@ gemspec
 group :development, :test do
   gem "benchmark", "~> 0.5"
   gem "bundler-audit", "~> 0.9"
-  gem "ollama-ruby", "~> 1.23"
+  gem "ollama-ruby", "~> 1.27"
   gem "rake", "~> 13.2"
   gem "rspec", "~> 3.13"
 end
