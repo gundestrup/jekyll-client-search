@@ -101,7 +101,7 @@ module Jekyll
       end
 
       def add_related_page(site, documents, configuration)
-        relation_data = RelatedAnalyzer.new(configuration.related_configuration).analyze(documents)
+        relation_data = RelatedCache.relations(documents, configuration.related_configuration)
         site.pages << RelatedPage.new(site, configuration.related_output, relation_data)
       end
 

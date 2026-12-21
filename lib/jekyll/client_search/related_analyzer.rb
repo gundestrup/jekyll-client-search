@@ -9,11 +9,14 @@ module Jekyll
       end
 
       def analyze(documents)
+        similarities = SimilarityMatrix.new(
+          documents.map { |document| document["related_embedding"] || document["embedding"] }
+        )
         relations = documents.each_with_index.to_h do |source, index|
           candidates = documents.each_with_index.filter_map do |target, target_index|
             next if index == target_index
 
-            build_relation(source, target)
+            build_relation(source, target, similarities.between(index, target_index))
           end
           [source.fetch("id"), sort_relations(candidates)]
         end
@@ -27,12 +30,8 @@ module Jekyll
 
       private
 
-      def build_relation(source, target)
+      def build_relation(source, target, semantic_similarity)
         metadata = metadata_relation(source, target)
-        semantic_similarity = similarity(
-          source["related_embedding"] || source["embedding"],
-          target["related_embedding"] || target["embedding"]
-        )
         return unless metadata || semantic_match?(semantic_similarity)
 
         relation = base_relation(target, metadata, semantic_similarity)
@@ -113,27 +112,6 @@ module Jekyll
         end
         maximum = @configuration.max_items
         maximum ? sorted.first(maximum) : sorted
-      end
-
-      def similarity(first, second)
-        return unless valid_vector?(first)
-        return unless valid_vector?(second)
-        return unless first.length == second.length
-
-        dot = first.zip(second).sum { |a, b| a * b }
-        denominator = vector_norm(first) * vector_norm(second)
-        denominator.zero? ? 0.0 : dot / denominator
-      end
-
-      def vector_norm(vector)
-        Math.sqrt(vector.sum { |value| value * value })
-      end
-
-      def valid_vector?(vector)
-        return false unless vector.is_a?(Array)
-        return false if vector.empty?
-
-        vector.all? { |value| value.is_a?(Numeric) && value.finite? }
       end
 
       def intersection(first, second)

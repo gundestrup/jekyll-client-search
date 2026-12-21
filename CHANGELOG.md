@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.3 — 2026-12-21
+
+### Changed
+
+- Related articles are much faster: each embedding vector is validated and its
+  norm computed once instead of once per pair, and each pair is scored once
+  (`SimilarityMatrix`). Results are identical. On 225 documents: 38 s → 6 s.
+- The related-articles result is stored in Jekyll's disk cache
+  (`.jekyll-cache`) under a SHA-256 of the documents, the related settings and
+  the analyzer code, so a build where none of them changed skips the
+  comparison.
+
 ## 0.5.2 — 2026-12-03
 
 ### Changed

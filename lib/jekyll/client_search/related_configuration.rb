@@ -29,6 +29,11 @@ module Jekyll
         @values.fetch("enabled") == true
       end
 
+      # The validated settings (defaults merged), e.g. for cache keys.
+      def to_h
+        @values.dup
+      end
+
       def output
         value = @values.fetch("output").to_s.sub(%r{\A/+}, "")
         normalized = Pathname.new(value).cleanpath.to_s

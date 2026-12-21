@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "cgi/escape"
+require "digest"
 require "json"
 require "jekyll"
 require "pathname"
@@ -17,7 +18,9 @@ require_relative "client_search/configuration"
 require_relative "client_search/document_builder"
 require_relative "client_search/search_index_page"
 require_relative "client_search/runtime_config_page"
+require_relative "client_search/similarity_matrix"
 require_relative "client_search/related_analyzer"
+require_relative "client_search/related_cache"
 require_relative "client_search/related_page"
 require_relative "client_search/embedder_config_page"
 require_relative "client_search/index_cache"
