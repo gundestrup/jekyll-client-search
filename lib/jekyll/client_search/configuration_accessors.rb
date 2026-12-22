@@ -8,6 +8,17 @@ module Jekyll
         @live_search.to_h(engine: engine)
       end
 
+      # Label overrides by result type, or false to show no labels.
+      def type_labels
+        labels = @values["type_labels"]
+        return false if labels == false
+        return {} if labels.nil?
+        return labels.transform_keys(&:to_s) if labels.is_a?(Hash)
+
+        raise Jekyll::Errors::FatalException,
+              "client_search type_labels must be a mapping or false"
+      end
+
       def related_enabled?
         @related.enabled?
       end

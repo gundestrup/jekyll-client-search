@@ -247,6 +247,100 @@ RSpec.describe Jekyll::ClientSearch::Generator, :unit do
     end
   end
 
+  it "keeps other sources searchable but out of related articles and embedding" do
+    adapter = double(embed: [1.0, 0.0])
+    stub_embedding_adapter(adapter)
+    files = default_post_files.merge(
+      "_gallery" => { "photo.md" => post_source({ "title" => "Photo" }, "Photo") }
+    )
+
+    jekyll_build(
+      config: {
+        "collections" => { "gallery" => { "output" => false } },
+        "client_search" => {
+          "collections" => %w[posts gallery],
+          "embedding" => { "enabled" => true, "model" => "test-model" },
+          "related" => { "enabled" => true, "minimum_similarity" => -1,
+                         "collections" => ["posts"] }
+        }
+      },
+      files: files
+    ) do |site, _output_files|
+      expect(generated_documents(site).map { |document| document["title"] })
+        .to contain_exactly("Example article", "Photo")
+      expect(adapter).to have_received(:embed).once
+      relations = JSON.parse(site.pages.find { |p| p.url == "/search-relations.json" }.content)
+      expect(relations["relations"].values).to eq([[]])
+    end
+  end
+
+  it "rejects a related collections setting that is not a list of names" do
+    [[], "posts", [""]].each do |value|
+      expect { Jekyll::ClientSearch::RelatedConfiguration.new("collections" => value) }
+        .to raise_error(Jekyll::Errors::FatalException, /related collections/)
+    end
+  end
+
+  it "labels each result with its type and lets front matter override it" do
+    files = default_post_files.merge(
+      "about.md" => post_source({ "title" => "About" }, "About"),
+      "album.md" => post_source({ "title" => "Album", "search_type" => "album" }, "A")
+    )
+
+    jekyll_build(config: { "client_search" => { "include_pages" => true } }, files: files) do |site, _output_files|
+      expect(generated_documents(site).to_h { |d| [d["title"], d["type_label"]] })
+        .to eq("Example article" => "Article", "About" => "Page", "Album" => "Album")
+    end
+  end
+
+  it "takes type labels from the configuration or omits them" do
+    { { "article" => "Artikel" } => "Artikel", false => nil }.each do |labels, expected|
+      jekyll_build(config: { "client_search" => { "type_labels" => labels } },
+                   files: default_post_files) do |site, _output_files|
+        expect(generated_documents(site).first["type_label"]).to eq(expected)
+      end
+    end
+  end
+
+  it "indexes a page marked search: true and skips anything marked search: false" do
+    files = default_post_files.merge(
+      "_posts/2026-01-02-hidden.md" => post_source({ "title" => "Hidden", "search" => false }, "H"),
+      "about.md" => post_source({ "title" => "About" }, "About"),
+      "album.md" => post_source({ "title" => "Album", "search" => true }, "A")
+    )
+
+    jekyll_build(files: files) do |site, _output_files|
+      expect(generated_documents(site).map { |d| d["title"] })
+        .to contain_exactly("Example article", "Album")
+    end
+  end
+
+  it "keeps documents marked search_related: false out of related articles and embedding" do
+    adapter = double(embed: [1.0, 0.0])
+    stub_embedding_adapter(adapter)
+    files = default_post_files.merge(
+      "_posts/2026-01-02-photo.md" =>
+        post_source({ "title" => "Photo", "search_related" => false }, "P")
+    )
+
+    jekyll_build(
+      config: {
+        "client_search" => {
+          "embedding" => { "enabled" => true, "model" => "test-model" },
+          "related" => { "enabled" => true, "minimum_similarity" => -1 }
+        }
+      },
+      files: files
+    ) do |site, _output_files|
+      documents = generated_documents(site)
+      expect(documents.map { |d| d["title"] }).to contain_exactly("Example article", "Photo")
+      expect(documents.map(&:keys).flatten).not_to include("search_related")
+      expect(adapter).to have_received(:embed).once
+      relations = JSON.parse(site.pages.find { |p| p.url == "/search-relations.json" }.content)
+      expect(relations["relations"].values).to eq([[]])
+    end
+  end
+
   it "generates runtime configuration with the index URL and live-search settings" do
     jekyll_build(
       config: {

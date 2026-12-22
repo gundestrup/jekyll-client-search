@@ -159,6 +159,14 @@
                 readMore.href = url;
                 readMore.textContent = "Read more";
                 article.append(heading, excerpt, readMore);
+                if (entry.type_label) {
+                    var type = document.createElement("p");
+                    type.className = "client-search-result-type";
+                    type.textContent = entry.type_label;
+                    type.style.fontSize = "0.8em";
+                    type.style.opacity = "0.7";
+                    article.insertBefore(type, excerpt);
+                }
                 return article;
             }
 

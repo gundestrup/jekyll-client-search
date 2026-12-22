@@ -16,7 +16,8 @@
     ],
     "date": "2026-01-01T00:00:00+01:00",
     "date_timestamp": 1767222000,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/geography/2026/01/02/wikipedia-iceberg.html",
@@ -35,7 +36,8 @@
     ],
     "date": "2026-01-02T00:00:00+01:00",
     "date_timestamp": 1767308400,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/oceanography/2026/01/03/wikipedia-sea-ice.html",
@@ -54,7 +56,8 @@
     ],
     "date": "2026-01-03T00:00:00+01:00",
     "date_timestamp": 1767394800,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/geography/2026/01/04/wikipedia-permafrost.html",
@@ -73,7 +76,8 @@
     ],
     "date": "2026-01-04T00:00:00+01:00",
     "date_timestamp": 1767481200,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/ecology/2026/01/05/wikipedia-tundra.html",
@@ -92,7 +96,8 @@
     ],
     "date": "2026-01-05T00:00:00+01:00",
     "date_timestamp": 1767567600,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/geography/2026/01/06/wikipedia-arctic-circle.html",
@@ -110,7 +115,8 @@
     ],
     "date": "2026-01-06T00:00:00+01:00",
     "date_timestamp": 1767654000,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/climatology/2026/01/07/wikipedia-polar-climate.html",
@@ -129,7 +135,8 @@
     ],
     "date": "2026-01-07T00:00:00+01:00",
     "date_timestamp": 1767740400,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/astronomy/2026/01/08/wikipedia-aurora.html",
@@ -148,7 +155,8 @@
     ],
     "date": "2026-01-08T00:00:00+01:00",
     "date_timestamp": 1767826800,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/sports/2026/01/09/wikipedia-mountaineering.html",
@@ -167,7 +175,8 @@
     ],
     "date": "2026-01-09T00:00:00+01:00",
     "date_timestamp": 1767913200,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/sports/2026/01/10/wikipedia-rock-climbing.html",
@@ -186,7 +195,8 @@
     ],
     "date": "2026-01-10T00:00:00+01:00",
     "date_timestamp": 1767999600,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/sports/2026/01/11/wikipedia-ice-climbing.html",
@@ -206,7 +216,8 @@
     ],
     "date": "2026-01-11T00:00:00+01:00",
     "date_timestamp": 1768086000,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/geography/2026/01/12/wikipedia-mountain.html",
@@ -224,7 +235,8 @@
     ],
     "date": "2026-01-12T00:00:00+01:00",
     "date_timestamp": 1768172400,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/medicine/2026/01/13/wikipedia-altitude-sickness.html",
@@ -242,7 +254,8 @@
     ],
     "date": "2026-01-13T00:00:00+01:00",
     "date_timestamp": 1768258800,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/climatology/2026/01/14/wikipedia-alpine-climate.html",
@@ -261,7 +274,8 @@
     ],
     "date": "2026-01-14T00:00:00+01:00",
     "date_timestamp": 1768345200,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/climbing/2026/01/15/wikipedia-carabiner.html",
@@ -280,7 +294,8 @@
     ],
     "date": "2026-01-15T00:00:00+01:00",
     "date_timestamp": 1768431600,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/climbing/2026/01/16/wikipedia-belay-device.html",
@@ -299,7 +314,8 @@
     ],
     "date": "2026-01-16T00:00:00+01:00",
     "date_timestamp": 1768518000,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/arts/2026/01/17/wikipedia-photography.html",
@@ -318,7 +334,8 @@
     ],
     "date": "2026-01-17T00:00:00+01:00",
     "date_timestamp": 1768604400,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/technology/2026/01/18/wikipedia-digital-photography.html",
@@ -337,7 +354,8 @@
     ],
     "date": "2026-01-18T00:00:00+01:00",
     "date_timestamp": 1768690800,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/optics/2026/01/19/wikipedia-camera-lens.html",
@@ -356,7 +374,8 @@
     ],
     "date": "2026-01-19T00:00:00+01:00",
     "date_timestamp": 1768777200,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/technology/2026/01/20/wikipedia-image-sensor.html",
@@ -375,7 +394,8 @@
     ],
     "date": "2026-01-20T00:00:00+01:00",
     "date_timestamp": 1768863600,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/astronomy/2026/01/21/wikipedia-astrophotography.html",
@@ -394,7 +414,8 @@
     ],
     "date": "2026-01-21T00:00:00+01:00",
     "date_timestamp": 1768950000,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/arts/2026/01/22/wikipedia-landscape-photography.html",
@@ -413,7 +434,8 @@
     ],
     "date": "2026-01-22T00:00:00+01:00",
     "date_timestamp": 1769036400,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/optics/2026/01/23/wikipedia-aperture.html",
@@ -432,7 +454,8 @@
     ],
     "date": "2026-01-23T00:00:00+01:00",
     "date_timestamp": 1769122800,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/optics/2026/01/24/wikipedia-depth-of-field.html",
@@ -451,7 +474,8 @@
     ],
     "date": "2026-01-24T00:00:00+01:00",
     "date_timestamp": 1769209200,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/food/2026/01/25/wikipedia-italian-cuisine.html",
@@ -470,7 +494,8 @@
     ],
     "date": "2026-01-25T00:00:00+01:00",
     "date_timestamp": 1769295600,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/food/2026/01/26/wikipedia-french-cuisine.html",
@@ -489,7 +514,8 @@
     ],
     "date": "2026-01-26T00:00:00+01:00",
     "date_timestamp": 1769382000,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/food/2026/01/27/wikipedia-japanese-cuisine.html",
@@ -508,7 +534,8 @@
     ],
     "date": "2026-01-27T00:00:00+01:00",
     "date_timestamp": 1769468400,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/food/2026/01/28/wikipedia-bread.html",
@@ -528,7 +555,8 @@
     ],
     "date": "2026-01-28T00:00:00+01:00",
     "date_timestamp": 1769554800,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/food/2026/01/29/wikipedia-fermentation-in-food-processing.html",
@@ -547,7 +575,8 @@
     ],
     "date": "2026-01-29T00:00:00+01:00",
     "date_timestamp": 1769641200,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/food/2026/01/30/wikipedia-chocolate.html",
@@ -566,7 +595,8 @@
     ],
     "date": "2026-01-30T00:00:00+01:00",
     "date_timestamp": 1769727600,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/food/2026/01/31/wikipedia-pasta.html",
@@ -585,7 +615,8 @@
     ],
     "date": "2026-01-31T00:00:00+01:00",
     "date_timestamp": 1769814000,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/information-retrieval/2026/02/01/arxiv-2608-23419v1.html",
@@ -604,7 +635,8 @@
     ],
     "date": "2026-02-01T00:00:00+01:00",
     "date_timestamp": 1769900400,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/food/2026/02/01/wikipedia-sourdough.html",
@@ -623,7 +655,8 @@
     ],
     "date": "2026-02-01T00:00:00+01:00",
     "date_timestamp": 1769900400,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/information-retrieval/2026/02/02/arxiv-2608-23400v1.html",
@@ -642,7 +675,8 @@
     ],
     "date": "2026-02-02T00:00:00+01:00",
     "date_timestamp": 1769986800,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/technology/2026/02/02/wikipedia-lithium-ion-battery.html",
@@ -661,7 +695,8 @@
     ],
     "date": "2026-02-02T00:00:00+01:00",
     "date_timestamp": 1769986800,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/information-retrieval/2026/02/03/arxiv-2608-23392v1.html",
@@ -680,7 +715,8 @@
     ],
     "date": "2026-02-03T00:00:00+01:00",
     "date_timestamp": 1770073200,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/technology/2026/02/03/wikipedia-solar-panel.html",
@@ -699,7 +735,8 @@
     ],
     "date": "2026-02-03T00:00:00+01:00",
     "date_timestamp": 1770073200,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/information-retrieval/2026/02/04/arxiv-2608-23356v1.html",
@@ -718,7 +755,8 @@
     ],
     "date": "2026-02-04T00:00:00+01:00",
     "date_timestamp": 1770159600,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/technology/2026/02/04/wikipedia-global-positioning-system.html",
@@ -737,7 +775,8 @@
     ],
     "date": "2026-02-04T00:00:00+01:00",
     "date_timestamp": 1770159600,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/information-retrieval/2026/02/05/arxiv-2608-23338v1.html",
@@ -756,7 +795,8 @@
     ],
     "date": "2026-02-05T00:00:00+01:00",
     "date_timestamp": 1770246000,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/technology/2026/02/05/wikipedia-satellite-phone.html",
@@ -775,7 +815,8 @@
     ],
     "date": "2026-02-05T00:00:00+01:00",
     "date_timestamp": 1770246000,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/information-retrieval/2026/02/06/arxiv-2608-23252v1.html",
@@ -794,7 +835,8 @@
     ],
     "date": "2026-02-06T00:00:00+01:00",
     "date_timestamp": 1770332400,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/technology/2026/02/06/wikipedia-extreme-cold-weather-clothing.html",
@@ -813,7 +855,8 @@
     ],
     "date": "2026-02-06T00:00:00+01:00",
     "date_timestamp": 1770332400,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/information-retrieval/2026/02/07/arxiv-2608-23241v1.html",
@@ -832,7 +875,8 @@
     ],
     "date": "2026-02-07T00:00:00+01:00",
     "date_timestamp": 1770418800,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/technology/2026/02/07/wikipedia-digital-single-lens-reflex-camera.html",
@@ -851,7 +895,8 @@
     ],
     "date": "2026-02-07T00:00:00+01:00",
     "date_timestamp": 1770418800,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/information-retrieval/2026/02/08/arxiv-2608-23221v1.html",
@@ -870,7 +915,8 @@
     ],
     "date": "2026-02-08T00:00:00+01:00",
     "date_timestamp": 1770505200,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/technology/2026/02/08/wikipedia-mirrorless-camera.html",
@@ -889,7 +935,8 @@
     ],
     "date": "2026-02-08T00:00:00+01:00",
     "date_timestamp": 1770505200,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/natural-language-processing/2026/02/09/arxiv-2608-23566v1.html",
@@ -908,7 +955,8 @@
     ],
     "date": "2026-02-09T00:00:00+01:00",
     "date_timestamp": 1770591600,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/photography/2026/02/09/wikipedia-tripod.html",
@@ -927,7 +975,8 @@
     ],
     "date": "2026-02-09T00:00:00+01:00",
     "date_timestamp": 1770591600,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/natural-language-processing/2026/02/10/arxiv-2608-23564v1.html",
@@ -946,7 +995,8 @@
     ],
     "date": "2026-02-10T00:00:00+01:00",
     "date_timestamp": 1770678000,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/natural-language-processing/2026/02/11/arxiv-2608-23552v1.html",
@@ -965,7 +1015,8 @@
     ],
     "date": "2026-02-11T00:00:00+01:00",
     "date_timestamp": 1770764400,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/natural-language-processing/2026/02/12/arxiv-2608-23551v1.html",
@@ -984,7 +1035,8 @@
     ],
     "date": "2026-02-12T00:00:00+01:00",
     "date_timestamp": 1770850800,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/natural-language-processing/2026/02/13/arxiv-2608-23507v1.html",
@@ -1003,7 +1055,8 @@
     ],
     "date": "2026-02-13T00:00:00+01:00",
     "date_timestamp": 1770937200,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/natural-language-processing/2026/02/14/arxiv-2608-23497v1.html",
@@ -1022,7 +1075,8 @@
     ],
     "date": "2026-02-14T00:00:00+01:00",
     "date_timestamp": 1771023600,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/natural-language-processing/2026/02/15/arxiv-2608-23476v1.html",
@@ -1041,7 +1095,8 @@
     ],
     "date": "2026-02-15T00:00:00+01:00",
     "date_timestamp": 1771110000,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/natural-language-processing/2026/02/16/arxiv-2608-23474v1.html",
@@ -1060,7 +1115,8 @@
     ],
     "date": "2026-02-16T00:00:00+01:00",
     "date_timestamp": 1771196400,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/computer-vision/2026/02/17/arxiv-2608-23563v1.html",
@@ -1079,7 +1135,8 @@
     ],
     "date": "2026-02-17T00:00:00+01:00",
     "date_timestamp": 1771282800,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/computer-vision/2026/02/18/arxiv-2608-23549v1.html",
@@ -1098,7 +1155,8 @@
     ],
     "date": "2026-02-18T00:00:00+01:00",
     "date_timestamp": 1771369200,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/computer-vision/2026/02/19/arxiv-2608-23531v1.html",
@@ -1117,7 +1175,8 @@
     ],
     "date": "2026-02-19T00:00:00+01:00",
     "date_timestamp": 1771455600,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/computer-vision/2026/02/20/arxiv-2608-23518v1.html",
@@ -1136,7 +1195,8 @@
     ],
     "date": "2026-02-20T00:00:00+01:00",
     "date_timestamp": 1771542000,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/computer-vision/2026/02/21/arxiv-2608-23503v1.html",
@@ -1155,7 +1215,8 @@
     ],
     "date": "2026-02-21T00:00:00+01:00",
     "date_timestamp": 1771628400,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/computer-vision/2026/02/22/arxiv-2608-23499v1.html",
@@ -1174,7 +1235,8 @@
     ],
     "date": "2026-02-22T00:00:00+01:00",
     "date_timestamp": 1771714800,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/computer-vision/2026/02/23/arxiv-2608-23486v1.html",
@@ -1193,7 +1255,8 @@
     ],
     "date": "2026-02-23T00:00:00+01:00",
     "date_timestamp": 1771801200,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/computer-vision/2026/02/24/arxiv-2608-23479v1.html",
@@ -1212,7 +1275,8 @@
     ],
     "date": "2026-02-24T00:00:00+01:00",
     "date_timestamp": 1771887600,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/recommendation-systems/2026/02/25/arxiv-2608-23214v1.html",
@@ -1231,7 +1295,8 @@
     ],
     "date": "2026-02-25T00:00:00+01:00",
     "date_timestamp": 1771974000,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/recommendation-systems/2026/02/26/arxiv-2608-23176v1.html",
@@ -1250,7 +1315,8 @@
     ],
     "date": "2026-02-26T00:00:00+01:00",
     "date_timestamp": 1772060400,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/recommendation-systems/2026/02/27/arxiv-2608-23154v1.html",
@@ -1269,7 +1335,8 @@
     ],
     "date": "2026-02-27T00:00:00+01:00",
     "date_timestamp": 1772146800,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/recommendation-systems/2026/02/28/arxiv-2608-23131v1.html",
@@ -1288,7 +1355,8 @@
     ],
     "date": "2026-02-28T00:00:00+01:00",
     "date_timestamp": 1772233200,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/recommendation-systems/2026/03/01/arxiv-2608-23102v1.html",
@@ -1307,7 +1375,8 @@
     ],
     "date": "2026-03-01T00:00:00+01:00",
     "date_timestamp": 1772319600,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/recommendation-systems/2026/03/02/arxiv-2608-23065v1.html",
@@ -1326,7 +1395,8 @@
     ],
     "date": "2026-03-02T00:00:00+01:00",
     "date_timestamp": 1772406000,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/recommendation-systems/2026/03/03/arxiv-2608-22980v1.html",
@@ -1345,7 +1415,8 @@
     ],
     "date": "2026-03-03T00:00:00+01:00",
     "date_timestamp": 1772492400,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/recommendation-systems/2026/03/04/arxiv-2608-22973v1.html",
@@ -1364,7 +1435,8 @@
     ],
     "date": "2026-03-04T00:00:00+01:00",
     "date_timestamp": 1772578800,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/knowledge-graphs/2026/03/05/arxiv-2608-23565v1.html",
@@ -1383,7 +1455,8 @@
     ],
     "date": "2026-03-05T00:00:00+01:00",
     "date_timestamp": 1772665200,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/knowledge-graphs/2026/03/06/arxiv-2608-23562v1.html",
@@ -1402,7 +1475,8 @@
     ],
     "date": "2026-03-06T00:00:00+01:00",
     "date_timestamp": 1772751600,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/knowledge-graphs/2026/03/07/arxiv-2608-23543v1.html",
@@ -1421,7 +1495,8 @@
     ],
     "date": "2026-03-07T00:00:00+01:00",
     "date_timestamp": 1772838000,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/knowledge-graphs/2026/03/08/arxiv-2608-23541v1.html",
@@ -1440,7 +1515,8 @@
     ],
     "date": "2026-03-08T00:00:00+01:00",
     "date_timestamp": 1772924400,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/knowledge-graphs/2026/03/09/arxiv-2608-23536v1.html",
@@ -1459,7 +1535,8 @@
     ],
     "date": "2026-03-09T00:00:00+01:00",
     "date_timestamp": 1773010800,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/knowledge-graphs/2026/03/10/arxiv-2608-23526v1.html",
@@ -1478,7 +1555,8 @@
     ],
     "date": "2026-03-10T00:00:00+01:00",
     "date_timestamp": 1773097200,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/knowledge-graphs/2026/03/11/arxiv-2608-23525v1.html",
@@ -1497,7 +1575,8 @@
     ],
     "date": "2026-03-11T00:00:00+01:00",
     "date_timestamp": 1773183600,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   },
   {
     "id": "/knowledge-graphs/2026/03/12/arxiv-2608-23524v1.html",
@@ -1516,6 +1595,7 @@
     ],
     "date": "2026-03-12T00:00:00+01:00",
     "date_timestamp": 1773270000,
-    "source": "posts"
+    "source": "posts",
+    "type_label": "Article"
   }
 ]

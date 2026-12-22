@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Each search result shows its type (`Article`, `Page`, or the collection or
+  `search_type` name) on the search page and in the dropdown. `type_labels`
+  renames the labels or turns them off.
+- Front matter switches: `search: false` / `search: true`, `search_type` and
+  `search_related: false`.
+- `client_search.related.collections` limits related articles to the listed
+  sources (collection labels, `pages` for pages). Other documents stay
+  searchable but are neither compared nor embedded for related articles, so a
+  large collection such as a photo gallery no longer makes related analysis
+  grow with it.
+
 ## 0.5.3 — 2026-12-21
 
 ### Changed

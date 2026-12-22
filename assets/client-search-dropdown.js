@@ -171,6 +171,16 @@
         title.textContent = entry.title;
         option.appendChild(title);
 
+        if (entry.type_label) {
+            var type = document.createElement("span");
+            type.className = "client-search-dropdown-type";
+            type.textContent = entry.type_label;
+            type.style.marginLeft = "0.6em";
+            type.style.fontSize = "0.8em";
+            type.style.opacity = "0.7";
+            option.appendChild(type);
+        }
+
         return option;
     }
 

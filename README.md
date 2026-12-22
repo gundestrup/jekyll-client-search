@@ -141,6 +141,32 @@ client_search:
 
 See [Configuration reference](#configuration-reference) for all options.
 
+### Result types and per-page switches
+
+Every result is labelled with its type, on the search page and in the
+dropdown: `Article` for posts, `Page` for pages, and the capitalised
+collection name for other collections. Rename or translate the labels, or turn
+them off:
+
+```yaml
+client_search:
+  type_labels:        # `false` shows no labels
+    article: Artikel
+    page: Side
+```
+
+Front matter on a page or document changes how it is searched:
+
+| Front matter | Effect |
+|---|---|
+| `search: false` | Left out of the index. |
+| `search: true` | A page is indexed even when `include_pages` is off. |
+| `search_type: album` | Sets the type, and so the label. |
+| `search_related: false` | Kept out of related articles; not embedded for them. |
+
+[jekyll-imgflow](https://github.com/gundestrup/jekyll-imgflow)'s gallery sets
+these itself, so its albums and pictures are searchable without configuration.
+
 ### Related articles
 
 Related articles are **off by default** (they require a separate build-time
@@ -176,6 +202,22 @@ client_search:
     max_items: 5           # default: 5; null = no limit
     minimum_similarity: 0.55
 ```
+
+Related analysis compares every document with every other one, so its cost
+grows with the square of the document count. To index a large collection (a
+photo gallery, say) for search without relating or embedding it, list the
+sources that take part; use `pages` for pages indexed with `include_pages`:
+
+```yaml
+client_search:
+  collections: [posts, gallery]
+  related:
+    enabled: true
+    collections: [posts, pages]  # default: null = every indexed document
+```
+
+The semantic engine still embeds every document, because its search needs the
+vectors.
 
 Without embeddings, relations are based on shared tags, categories, and
 hierarchical parent domains. With embeddings enabled, vector similarity
@@ -512,6 +554,8 @@ All options:
 | `related.minimum_similarity` | `0.55` | Cosine cutoff for semantic relations; no fixed relation count. |
 | `related.max_items` | `null` | Optional safety cap after cutoff; `null` keeps every matching relation. |
 | `related.index_model` | `embedding.model` | Ollama model for related-article similarity. May differ from the index model since relations never reach the browser. |
+| `type_labels` | `{}` | Result label by type; `false` shows none. See [Result types](#result-types-and-per-page-switches). |
+| `related.collections` | `null` | Source names (collection labels, `pages`) that take part in related articles; `null` uses every indexed document. |
 | `semantic.index_model` | `embedding.model` | Ollama model whose vectors go into the index; must match the browser query model. |
 | `semantic.document_prefix` | Model-specific | Document prefix for `semantic.index_model` (defaults to `embedding.document_prefix` when the models match). |
 | `semantic.query_prefix` | Model-specific | Query prefix for `semantic.index_model` (defaults to `embedding.query_prefix` when the models match). |

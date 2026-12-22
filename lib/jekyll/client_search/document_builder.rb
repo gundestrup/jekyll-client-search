@@ -4,20 +4,42 @@ module Jekyll
   module ClientSearch
     # Normalizes Jekyll documents and pages into the flat hash shape that the
     # search index JSON emits.
+    #
+    # Front matter switches: `search: false` leaves a document out of the
+    # index, `search_type` names its kind for the result label (default: by
+    # source) and `search_related: false` keeps it out of related articles.
     class DocumentBuilder
+      DEFAULT_TYPES = { "posts" => "article", "pages" => "page" }.freeze
+
+      # @param type_labels [Hash, false] label overrides by type; false omits
+      #   the label
+      def initialize(type_labels = {})
+        @type_labels = type_labels
+      end
+
       def from_document(document, source: nil, passthrough_fields: [])
         url = document.url.to_s
-        return if url.empty?
-
         data = document.data
+        return if url.empty? || data["search"] == false
+
         core_fields(document, data, url)
           .compact
-          .merge("source" => source)
+          .merge("source" => source, "type_label" => type_label(data, source))
           .merge(passthrough(data, passthrough_fields))
+          .merge("search_related" => (false if data["search_related"] == false))
           .compact
       end
 
       private
+
+      def type_label(data, source)
+        return if @type_labels == false
+
+        type = (data["search_type"] || DEFAULT_TYPES.fetch(source.to_s, source)).to_s
+        return if type.empty?
+
+        @type_labels.fetch(type) { type.tr("_-", "  ").capitalize }
+      end
 
       def core_fields(document, data, url)
         {

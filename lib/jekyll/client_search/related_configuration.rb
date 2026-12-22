@@ -12,7 +12,8 @@ module Jekyll
         "include_parent_domains" => true,
         "semantic" => true,
         "minimum_similarity" => 0.55,
-        "max_items" => 5
+        "max_items" => 5,
+        "collections" => nil
       }.freeze
 
       def initialize(config)
@@ -74,6 +75,16 @@ module Jekyll
         value&.to_s
       end
 
+      # The documents that take part in related articles: all but those marked
+      # `search_related: false`. `collections` further limits them by source
+      # label (collection names, "pages" for pages); null keeps every source.
+      def select(documents)
+        sources = @values["collections"]&.map(&:to_s)
+        documents.select do |document|
+          document["search_related"] != false && (!sources || sources.include?(document["source"]))
+        end
+      end
+
       private
 
       def validate!
@@ -81,6 +92,16 @@ module Jekyll
         validate_similarity!
         validate_max_items!
         validate_index_model!
+        validate_collections!
+      end
+
+      def validate_collections!
+        sources = @values["collections"]
+        return if sources.nil?
+        return if sources.is_a?(Array) && !sources.empty? && sources.none? { |s| s.to_s.empty? }
+
+        raise Jekyll::Errors::FatalException,
+              "client_search related collections must be a non-empty list or null"
       end
 
       def validate_index_model!

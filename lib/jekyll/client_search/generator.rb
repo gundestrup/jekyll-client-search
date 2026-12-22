@@ -8,6 +8,8 @@ module Jekyll
     # embeddings from a local Ollama server, using a content-hash cache to
     # avoid re-embedding unchanged documents.
     class Generator < Jekyll::Generator
+      include EmbeddingJobs
+
       safe true
       priority :low
 
@@ -25,7 +27,10 @@ module Jekyll
 
       def add_generated_pages(site, documents, configuration)
         add_related_page(site, documents, configuration) if configuration.related_enabled?
-        documents.each { |document| document.delete("related_embedding") }
+        documents.each do |document|
+          document.delete("related_embedding")
+          document.delete("search_related")
+        end
         remove_embeddings(documents) unless configuration.embedding_include_in_index?
         site.pages << SearchIndexPage.new(site, configuration.output, documents)
         site.pages << RuntimeConfigPage.new(site, configuration) if configuration.copy_runtime?
@@ -33,9 +38,9 @@ module Jekyll
       end
 
       def build_documents(site, configuration)
-        builder = DocumentBuilder.new
+        builder = DocumentBuilder.new(configuration.type_labels)
         documents = collection_documents(site, configuration, builder)
-        documents.concat(page_documents(site, builder, configuration)) if configuration.include_pages?
+        documents.concat(page_documents(site, builder, configuration))
         documents.compact.uniq { |document| document["id"] }
       end
 
@@ -45,50 +50,12 @@ module Jekyll
                                               file_name: job[:cache_file])
           adapter = build_embedding_adapter(configuration, model: job[:model])
 
-          documents.each { |entry| embed_document(entry, cache, adapter, configuration, job) }
-          cache.prune(documents.map { |doc| doc["id"] })
+          wanted = job_documents(documents, configuration, job)
+          wanted.each { |entry| embed_document(entry, cache, adapter, configuration, job) }
+          cache.prune(wanted.map { |doc| doc["id"] })
           cache.save
         end
         documents
-      end
-
-      # Each job embeds every document once per model into a target field.
-      # The index model writes "embedding" (kept when include_in_index); a
-      # divergent related model writes "related_embedding" (stripped before
-      # the index is emitted). Identical models share a single pass.
-      def embedding_jobs(configuration)
-        jobs = []
-        jobs << index_embedding_job(configuration) if configuration.embedding_include_in_index?
-        jobs.concat(related_embedding_jobs(configuration)) if configuration.related_enabled?
-        jobs
-      end
-
-      def index_embedding_job(configuration)
-        {
-          model: configuration.embedding_index_model,
-          field: "embedding",
-          document_prefix: configuration.embedding_document_prefix,
-          identity: configuration.embedding_identity,
-          cache_file: IndexCache::CACHE_FILE
-        }
-      end
-
-      def related_embedding_jobs(configuration)
-        return [related_embedding_job("embedding", IndexCache::CACHE_FILE, configuration)] unless
-          configuration.embedding_include_in_index?
-        return [] if configuration.embedding_related_model == configuration.embedding_index_model
-
-        [related_embedding_job("related_embedding", IndexCache::RELATED_CACHE_FILE, configuration)]
-      end
-
-      def related_embedding_job(field, cache_file, configuration)
-        {
-          model: configuration.embedding_related_model,
-          field: field,
-          document_prefix: configuration.embedding_related_document_prefix,
-          identity: configuration.embedding_related_identity,
-          cache_file: cache_file
-        }
       end
 
       def build_embedding_adapter(configuration, model: configuration.embedding_model)
@@ -101,7 +68,8 @@ module Jekyll
       end
 
       def add_related_page(site, documents, configuration)
-        relation_data = RelatedCache.relations(documents, configuration.related_configuration)
+        related = configuration.related_configuration
+        relation_data = RelatedCache.relations(related.select(documents), related)
         site.pages << RelatedPage.new(site, configuration.related_output, relation_data)
       end
 
@@ -110,7 +78,7 @@ module Jekyll
       end
 
       def embed_document(document, cache, adapter, configuration, job)
-        hash = IndexCache.content_hash(document.except("embedding", "related_embedding"))
+        hash = IndexCache.content_hash(document.except(*EmbeddingJobs::UNEMBEDDED_FIELDS))
         return if embedding_restored?(document, cache, hash, job[:field])
 
         embedding = adapter.embed(embedding_text(document, job[:document_prefix]))
@@ -152,8 +120,14 @@ module Jekyll
         fields = configuration.passthrough_fields
         site.pages
             .reject { |page| page.url == "/#{configuration.output}" }
-            .select { |page| page.data["title"] }
+            .select { |page| page.data["title"] && indexed_page?(page, configuration) }
             .filter_map { |page| builder.from_document(page, source: "pages", passthrough_fields: fields) }
+      end
+
+      # A page opts in with `search: true` when pages are not indexed as a
+      # whole.
+      def indexed_page?(page, configuration)
+        configuration.include_pages? || page.data["search"] == true
       end
 
       def add_runtime_asset(site, configuration)

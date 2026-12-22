@@ -25,6 +25,8 @@ which uses this gem through a local Bundler path dependency.
   runtime settings (related, query embedder, dropdown) through Configuration
 - `lib/jekyll/client_search/document_builder.rb` — normalized search documents
 - `lib/jekyll/client_search/search_index_page.rb` — generated JSON page
+- `lib/jekyll/client_search/embedding_jobs.rb` — which embedding passes run,
+  and over which documents
 - `lib/jekyll/client_search/index_cache.rb` — content-hash cache for
   incremental indexing (avoids re-embedding unchanged documents)
 - `lib/jekyll/client_search/ollama_embedding_adapter.rb` — generates

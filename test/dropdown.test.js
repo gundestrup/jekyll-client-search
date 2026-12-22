@@ -27,6 +27,7 @@ const sampleIndex = [
         url: "/greenland/",
         excerpt: "A Greenland article",
         content: "Ice and travel",
+        type_label: "Article",
         categories: ["travel"],
         tags: ["ice"]
     },
@@ -141,6 +142,22 @@ test("[dropdown] renders matching results after typing a query", async function 
     var titles = getResultTitles(window);
     assert.ok(titles.includes("Greenland"),
         "should find Greenland for 'greenland' query, got: " + JSON.stringify(titles));
+});
+
+test("[dropdown] labels a result with its type, only when the index gives one", async function () {
+    var window = createDropdownWindow("");
+    var input = window.document.querySelector("[data-cs-dropdown-input]");
+    input.value = "greenland";
+    input.dispatchEvent(new window.Event("input"));
+    await settle();
+
+    var label = getResultItems(window)[0].querySelector(".client-search-dropdown-type");
+    assert.equal(label.textContent, "Article");
+
+    input.value = "diabetes";
+    input.dispatchEvent(new window.Event("input"));
+    await settle();
+    assert.equal(getResultItems(window)[0].querySelector(".client-search-dropdown-type"), null);
 });
 
 test("[dropdown] does not search below minChars threshold", async function () {
