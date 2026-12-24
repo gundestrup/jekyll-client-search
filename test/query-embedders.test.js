@@ -242,7 +242,7 @@ test("transformers worker coalesces queued queries and runs only the latest", as
     assert.equal(maxActive, 1);
 });
 
-test("Ollama API embedder posts the prefixed query and returns the vector", async function () {
+test("Ollama API embedder posts the prefixed query and returns the vector", async () => {
     const window = createWindow();
     let request;
     window.ClientSearchEmbedderConfig = {
