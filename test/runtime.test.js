@@ -586,6 +586,8 @@ test("base runtime displays query-embedder progress status", async function () {
         { url: "https://example.com/search/?q=query", runScripts: "outside-only" }
     );
     var resolveSearch;
+    var messages = [];
+    dom.window.clientSearchConfig = { labels: { "": { loading_model: "Henter model…" } } };
     dom.window.searchIndexUrl = "/search-index.json";
     dom.window.fetch = async function () {
         return { ok: true, json: async function () { return [{ id: "/a/", title: "A", url: "/a/" }]; } };
@@ -599,6 +601,10 @@ test("base runtime displays query-embedder progress status", async function () {
             dom.window.dispatchEvent(new dom.window.CustomEvent("client-search:status", {
                 detail: { message: "Loading semantic model… 50%" }
             }));
+            messages.push(dom.window.document.querySelector("#search-status").textContent);
+            dom.window.dispatchEvent(new dom.window.CustomEvent("client-search:status", {
+                detail: { message: "Loading semantic model… 60%", key: "loading_model", percent: 60 }
+            }));
             return new Promise(function (resolve) { resolveSearch = resolve; });
         }
     });
@@ -606,8 +612,9 @@ test("base runtime displays query-embedder progress status", async function () {
 
     assert.equal(
         dom.window.document.querySelector("#search-status").textContent,
-        "Loading semantic model… 50%"
+        "Henter model… 60%"
     );
+    assert.deepEqual(messages, ["Loading semantic model… 50%"]);
     resolveSearch([{ ref: "/a/", score: 1 }]);
     await settle();
     assert.equal(dom.window.document.querySelector("#search-status").textContent, "1 result");
@@ -731,4 +738,21 @@ test("base runtime ignores stale async search results", async function () {
             .map(function (heading) { return heading.textContent; }),
         ["New"]
     );
+});
+
+test("texts follow the page language, then the site default, then English", async function () {
+    const labels = {
+        "": { read_more: "Læs mere", results: "{count} resultater" },
+        "de": { result: "{count} Treffer", loading_model: "Modell wird geladen…" }
+    };
+    const window = createWindow(adapterSuites()[0], sampleIndex, "greenland", { labels });
+    window.document.documentElement.lang = "de";
+    await settle();
+    assert.equal(window.document.querySelector("#search-status").textContent, "1 Treffer");
+    const label = window.ClientSearchShared.label;
+    assert.equal(label("read_more"), "Read more");
+    window.document.documentElement.lang = "da";
+    assert.equal(label("read_more"), "Læs mere");
+    assert.equal(label("results", 2), "2 resultater");
+    assert.equal(label("min_chars", 3), "Type at least 3 characters.");
 });

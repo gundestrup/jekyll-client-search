@@ -54,7 +54,7 @@
                 return;
             }
             if (!adapter.available()) {
-                status.textContent = "Search is temporarily unavailable.";
+                status.textContent = label("unavailable");
                 return;
             }
 
@@ -157,7 +157,7 @@
                 }
                 excerpt.textContent = entry.excerpt;
                 readMore.href = url;
-                readMore.textContent = "Read more";
+                readMore.textContent = label("read_more");
                 article.append(heading, excerpt, readMore);
                 if (entry.type_label) {
                     var type = document.createElement("p");
@@ -199,7 +199,7 @@
             }
 
             function showSearchError() {
-                status.textContent = "Search is temporarily unavailable.";
+                status.textContent = label("unavailable");
                 results.replaceChildren();
             }
 
@@ -209,12 +209,12 @@
                 activeStatusVersion = version;
                 if (!query) {
                     activeStatusVersion = 0;
-                    status.textContent = "Search articles by title, text, category, or tag.";
+                    status.textContent = label("prompt");
                     results.replaceChildren();
                     return;
                 }
 
-                status.textContent = "Searching…";
+                status.textContent = label("searching");
                 var matches;
                 try {
                     matches = await search(query);
@@ -230,11 +230,11 @@
                 }
                 activeStatusVersion = 0;
                 matches = sortMatches(matches);
-                status.textContent = matches.length + " result" + (matches.length === 1 ? "" : "s");
+                status.textContent = label(matches.length === 1 ? "result" : "results", matches.length);
                 if (matches.length === 0) {
                     var empty = document.createElement("div");
                     empty.className = "notification is-info";
-                    empty.textContent = "No articles found.";
+                    empty.textContent = label("no_results");
                     results.replaceChildren(empty);
                     return;
                 }
@@ -248,9 +248,18 @@
                 render().catch(showSearchError);
             }
 
+            function label(key, count) {
+                return window.ClientSearchShared.label(key, count);
+            }
+
+            function statusText(detail) {
+                var percent = Number.isFinite(detail.percent) ? ` ${detail.percent}%` : "";
+                return detail.key ? label(detail.key) + percent : detail.message;
+            }
+
             window.addEventListener("client-search:status", function (event) {
                 if (activeStatusVersion === renderVersion && event.detail && event.detail.message) {
-                    status.textContent = event.detail.message;
+                    status.textContent = statusText(event.detail);
                 }
             });
 
@@ -271,12 +280,12 @@
                     return;
                 }
                 if (query.length < options.liveSearch.minChars) {
-                    status.textContent = "Type at least " + options.liveSearch.minChars + " characters.";
+                    status.textContent = label("min_chars", options.liveSearch.minChars);
                     results.replaceChildren();
                     return;
                 }
 
-                status.textContent = "Waiting to search…";
+                status.textContent = label("waiting");
                 liveSearchTimer = setTimeout(runRender, options.liveSearch.debounceMs);
             });
 
@@ -292,7 +301,7 @@
                 sortControl.addEventListener("change", runRender);
             }
 
-            status.textContent = "Loading search index…";
+            status.textContent = label("loading");
             fetch(options.indexUrl, { headers: { Accept: "application/json" } })
                 .then(function (response) {
                     if (!response.ok) {
@@ -306,7 +315,7 @@
                     return render();
                 })
                 .catch(function () {
-                    status.textContent = "Search is temporarily unavailable.";
+                    status.textContent = label("unavailable");
                     results.replaceChildren();
                 });
         }

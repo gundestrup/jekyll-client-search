@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0 — 2026-12-24
+
+### Added
+
+- `client_search.labels` translates every text the gem shows visitors: the
+  search form, the dropdown, status messages, "Read more", result counts and
+  the related-articles section. Give one set for the site or one per language;
+  the page's `lang` picks the set. Texts you leave out stay English.
+
 ## 0.6.0 — 2026-12-22
 
 ### Added

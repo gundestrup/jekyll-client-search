@@ -37,10 +37,14 @@ module Jekyll
         sort_attr = @sort ? " data-related-sort=\"#{@sort}\"" : ""
         max_attr = resolve_max_attr(config)
         scripts = build_scripts(asset_prefix)
-        build_html(sort_attr, max_attr, scripts)
+        build_html(sort_attr, max_attr, scripts, page_texts(config, context))
       end
 
       private
+
+      def page_texts(config, context)
+        Labels.new(config["labels"], context.registers[:site].config["lang"]).for_page(context)
+      end
 
       def parse_tokens(markup)
         return if @parsed
@@ -105,15 +109,15 @@ module Jekyll
         max.nil? ? "" : " data-related-max=\"#{max}\""
       end
 
-      def build_html(sort_attr, max_attr, scripts)
+      def build_html(sort_attr, max_attr, scripts, text)
         <<~HTML
           <section class="related-articles-section">
-            <label for="related-sort">Sort related articles</label>
+            <label for="related-sort">#{text.call('related_sort')}</label>
             <select id="related-sort">
-              <option value="relevance">Most related</option>
-              <option value="date">Newest</option>
+              <option value="relevance">#{text.call('related_relevance')}</option>
+              <option value="date">#{text.call('related_newest')}</option>
             </select>
-            <div id="related-articles"#{sort_attr}#{max_attr}></div>
+            <div id="related-articles" data-related-heading="#{text.call('related')}"#{sort_attr}#{max_attr}></div>
           </section>#{scripts}
         HTML
       end

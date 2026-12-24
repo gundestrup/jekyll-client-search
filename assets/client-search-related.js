@@ -111,7 +111,7 @@
         }
 
         var heading = document.createElement("h2");
-        heading.textContent = "Related articles";
+        heading.textContent = container.dataset.relatedHeading || "Related articles";
         var list = document.createElement("ul");
         list.className = "related-articles-list";
 
