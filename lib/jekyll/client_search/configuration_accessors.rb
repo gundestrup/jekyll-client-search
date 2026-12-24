@@ -19,6 +19,9 @@ module Jekyll
               "client_search type_labels must be a mapping or false"
       end
 
+      # The gem's own texts, translated by +client_search.labels+.
+      attr_reader :labels
+
       def related_enabled?
         @related.enabled?
       end

@@ -11,9 +11,10 @@
     var nextWorkerRequestId = 1;
     var currentScriptUrl = document.currentScript && document.currentScript.src;
 
-    function reportStatus(message) {
+    // `key` and `percent` let the search page show the text in its own language.
+    function reportStatus(message, key, percent) {
         window.dispatchEvent(new CustomEvent("client-search:status", {
-            detail: { message: message }
+            detail: { message: message, key: key, percent: percent }
         }));
     }
 
@@ -60,9 +61,9 @@
 
     function progress(update) {
         if (update && Number.isFinite(update.progress)) {
-            reportStatus("Loading semantic model… " + Math.round(update.progress) + "%");
+            reportStatus("Loading semantic model… " + Math.round(update.progress) + "%", "loading_model", Math.round(update.progress));
         } else {
-            reportStatus("Loading semantic model…");
+            reportStatus("Loading semantic model…", "loading_model");
         }
     }
 
@@ -86,7 +87,7 @@
 
     function loadModel() {
         if (!modelPromise) {
-            reportStatus("Loading semantic model…");
+            reportStatus("Loading semantic model…", "loading_model");
             modelPromise = retry(function () {
                 return loadRuntime().then(async function (runtime) {
                     var tokenizer = await runtime.AutoTokenizer.from_pretrained(modelId, {
@@ -112,7 +113,7 @@
 
     async function embedInline(query) {
         var loaded = await loadModel();
-        reportStatus("Embedding query…");
+        reportStatus("Embedding query…", "embedding_query");
         var input = (config.queryPrefix || "") + query;
         var tokens = await loaded.tokenizer([input], {
             padding: true,
@@ -158,7 +159,7 @@
             worker.addEventListener("message", function (event) {
                 var message = event.data || {};
                 if (message.type === "status") {
-                    reportStatus(message.message);
+                    reportStatus(message.message, message.key, message.percent);
                     return;
                 }
                 var request = workerRequests.get(message.id);

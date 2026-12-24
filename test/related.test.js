@@ -50,6 +50,7 @@ test("related runtime renders the current article's relations", async function (
     window.eval(source);
     const container = window.document.createElement("div");
     container.id = "related-articles";
+    container.dataset.relatedHeading = "Relaterede artikler";
     const sort = window.document.createElement("select");
     sort.id = "related-sort";
     const relevance = window.document.createElement("option");
@@ -61,7 +62,7 @@ test("related runtime renders the current article's relations", async function (
     window.document.body.append(container, sort);
     await window.ClientSearchRelated.run({ sort: "date" });
 
-    assert.equal(container.querySelector("h2").textContent, "Related articles");
+    assert.equal(container.querySelector("h2").textContent, "Relaterede artikler");
     assert.deepEqual(
         Array.from(container.querySelectorAll("li a.related-article-link"))
             .map(function (item) { return item.textContent; }),

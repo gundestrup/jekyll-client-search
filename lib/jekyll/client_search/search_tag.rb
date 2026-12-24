@@ -37,7 +37,7 @@ module Jekyll
         baseurl = site.config["baseurl"].to_s.gsub(%r{\A/+|/+$}, "")
         prefix = baseurl.empty? ? "" : "/#{baseurl}"
 
-        form_html = build_form
+        form_html = build_form(configuration, context)
         return form_html if @mode == "no_scripts"
 
         scripts = build_scripts(configuration, prefix)
@@ -60,12 +60,13 @@ module Jekyll
         @mode = match[1] || "full"
       end
 
-      def build_form
+      def build_form(configuration, context)
+        search = configuration.labels.for_page(context).call("search")
         <<~HTML
           <form id="search-form" role="search">
-            <label class="is-sr-only" for="search-query">Search</label>
-            <input id="search-query" type="search" name="q" placeholder="Search">
-            <button type="submit">Search</button>
+            <label class="is-sr-only" for="search-query">#{search}</label>
+            <input id="search-query" type="search" name="q" placeholder="#{search}">
+            <button type="submit">#{search}</button>
           </form>
           <div id="search-status" aria-live="polite"></div>
           <div id="search-results"></div>

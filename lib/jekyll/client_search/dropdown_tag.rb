@@ -35,7 +35,7 @@ module Jekyll
         configuration = Configuration.new(site)
         return "" unless configuration.dropdown_enabled?
 
-        render_mode(configuration, site)
+        render_mode(configuration, site, configuration.labels.for_page(context))
       end
 
       private
@@ -64,12 +64,12 @@ module Jekyll
         config_hash != false && config_hash["enabled"] != false
       end
 
-      def render_mode(configuration, site)
+      def render_mode(configuration, site, text)
         baseurl = site.config["baseurl"].to_s.gsub(%r{\A/+|/+$}, "")
         prefix = baseurl.empty? ? "" : "/#{baseurl}"
         max = resolve_max(configuration)
 
-        form_html = build_form(max)
+        form_html = build_form(max, text)
         return form_html if @mode == "no_scripts"
 
         scripts = script_tags(configuration, prefix, "client-search-dropdown.js")
@@ -82,18 +82,18 @@ module Jekyll
         @max_items || configuration.dropdown_max_items
       end
 
-      def build_form(max)
+      def build_form(max, text)
         <<~HTML
           <div class="client-search-dropdown" data-client-search-dropdown>
             <form role="search" autocomplete="off" data-cs-dropdown-form>
-              <label class="sr-only" for="#{@input_id}">Search</label>
+              <label class="sr-only" for="#{@input_id}">#{text.call('search')}</label>
               <input id="#{@input_id}" type="search" name="q" role="combobox"
                      aria-autocomplete="list" aria-haspopup="listbox"
-                     placeholder="Search…" autocomplete="off"
+                     placeholder="#{text.call('placeholder')}" autocomplete="off"
                      aria-expanded="false" aria-controls="#{@results_id}"
                      data-cs-dropdown-input>
             </form>
-            <div id="#{@results_id}" role="listbox" aria-label="Search suggestions"
+            <div id="#{@results_id}" role="listbox" aria-label="#{text.call('suggestions')}"
                  aria-hidden="true">
               <ul role="presentation" aria-hidden="true"
                   data-cs-dropdown-results data-max-items="#{max}"></ul>

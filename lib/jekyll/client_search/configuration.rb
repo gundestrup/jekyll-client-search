@@ -41,6 +41,7 @@ module Jekyll
       def initialize(site)
         configured = normalize_configured(site.config["client_search"])
         @values = DEFAULTS.merge(configured)
+        @site_lang = site.config["lang"]
         build_sub_configurations(configured)
         merge_embedding_config(configured["embedding"])
         validate_engine!
@@ -57,6 +58,7 @@ module Jekyll
         @related = RelatedConfiguration.new(configured["related"] || {})
         @semantic = SemanticConfiguration.new(configured["semantic"] || {})
         @dropdown = DropdownConfiguration.new(configured["dropdown"] || {})
+        @labels = Labels.new(configured["labels"], @site_lang)
       end
 
       def normalize_configured(value)

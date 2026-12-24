@@ -155,6 +155,59 @@ client_search:
     page: Side
 ```
 
+### Translating the gem's texts
+
+`labels` replaces the English texts the gem shows visitors. Give one set for
+the whole site:
+
+```yaml
+client_search:
+  labels:
+    placeholder: "Søg…"
+    read_more: "Læs mere"
+```
+
+or one set per language. The page's `lang` picks the set, then the site's
+`lang`:
+
+```yaml
+lang: da
+client_search:
+  labels:
+    da:
+      placeholder: "Søg…"
+      results: "{count} resultater"
+    de:
+      placeholder: "Suchen…"
+```
+
+In the browser the language comes from `<html lang>`, so set it in your layout.
+Texts you leave out stay English, and an unknown key stops the build.
+
+| Key | English text |
+|---|---|
+| `search` | Search (label, search page field and button) |
+| `placeholder` | Search… (dropdown field) |
+| `suggestions` | Search suggestions (screen readers) |
+| `read_more` | Read more |
+| `result` | {count} result |
+| `results` | {count} results |
+| `no_results` | No articles found. |
+| `prompt` | Search articles by title, text, category, or tag. |
+| `min_chars` | Type at least {count} characters. |
+| `waiting` | Waiting to search… |
+| `searching` | Searching… |
+| `loading` | Loading search index… |
+| `unavailable` | Search is temporarily unavailable. |
+| `loading_model` | Loading semantic model… |
+| `embedding_query` | Embedding query… |
+| `related` | Related articles |
+| `related_sort` | Sort related articles |
+| `related_relevance` | Most related |
+| `related_newest` | Newest |
+
+### Searching per page
+
 Front matter on a page or document changes how it is searched:
 
 | Front matter | Effect |
@@ -554,6 +607,7 @@ All options:
 | `related.minimum_similarity` | `0.55` | Cosine cutoff for semantic relations; no fixed relation count. |
 | `related.max_items` | `null` | Optional safety cap after cutoff; `null` keeps every matching relation. |
 | `related.index_model` | `embedding.model` | Ollama model for related-article similarity. May differ from the index model since relations never reach the browser. |
+| `labels` | `{}` | The gem's own texts, for the site or per language. See [Translating the gem's texts](#translating-the-gems-texts). |
 | `type_labels` | `{}` | Result label by type; `false` shows none. See [Result types](#result-types-and-per-page-switches). |
 | `related.collections` | `null` | Source names (collection labels, `pages`) that take part in related articles; `null` uses every indexed document. |
 | `semantic.index_model` | `embedding.model` | Ollama model whose vectors go into the index; must match the browser query model. |

@@ -7,7 +7,7 @@
      * document format.
      *
      * Loaded before client-search-base.js and client-search-dropdown.js.
-     * Exposes window.ClientSearchShared.normalize(entry).
+     * Exposes window.ClientSearchShared.normalize(entry) and .label(key, count).
      */
 
     var CORE_FIELDS = [
@@ -15,6 +15,32 @@
         "categories", "tags", "categoriesText", "tagsText",
         "date", "date_timestamp", "embedding"
     ];
+
+    // English texts; client_search.labels in _config.yml overrides them.
+    var LABELS = {
+        read_more: "Read more",
+        result: "{count} result",
+        results: "{count} results",
+        no_results: "No articles found.",
+        prompt: "Search articles by title, text, category, or tag.",
+        min_chars: "Type at least {count} characters.",
+        waiting: "Waiting to search…",
+        searching: "Searching…",
+        loading: "Loading search index…",
+        unavailable: "Search is temporarily unavailable.",
+        loading_model: "Loading semantic model…",
+        embedding_query: "Embedding query…"
+    };
+
+    /**
+     * Text for the page's language (<html lang>), then the site default,
+     * then English. "{count}" is replaced by count.
+     */
+    function label(key, count) {
+        var sets = (window.clientSearchConfig && window.clientSearchConfig.labels) || {};
+        var set = sets[document.documentElement.lang] || sets[""] || {};
+        return (set[key] || LABELS[key]).replace("{count}", String(count));
+    }
 
     function normalize(entry) {
         var id = entry.id || entry.url;
@@ -53,5 +79,5 @@
         return normalized;
     }
 
-    window.ClientSearchShared = { normalize: normalize, coreFields: CORE_FIELDS };
+    window.ClientSearchShared = { normalize: normalize, coreFields: CORE_FIELDS, label: label };
 })();

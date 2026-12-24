@@ -6,8 +6,8 @@ var activeConfig = null;
 var inferenceQueue = Promise.resolve();
 var latestRequestId = null;
 
-function reportStatus(message) {
-    self.postMessage({ type: "status", message: message });
+function reportStatus(message, key, percent) {
+    self.postMessage({ type: "status", message: message, key: key, percent: percent });
 }
 
 function configureRuntime(runtime) {
@@ -37,9 +37,9 @@ function retry(operation) {
 
 function progress(update) {
     if (update && Number.isFinite(update.progress)) {
-        reportStatus("Loading semantic model… " + Math.round(update.progress) + "%");
+        reportStatus("Loading semantic model… " + Math.round(update.progress) + "%", "loading_model", Math.round(update.progress));
     } else {
-        reportStatus("Loading semantic model…");
+        reportStatus("Loading semantic model…", "loading_model");
     }
 }
 
@@ -63,7 +63,7 @@ function loadRuntime() {
 
 function loadModel() {
     if (!modelPromise) {
-        reportStatus("Loading semantic model…");
+        reportStatus("Loading semantic model…", "loading_model");
         modelPromise = retry(function () {
             return loadRuntime().then(async function (runtime) {
                 var modelId = activeConfig.model || "onnx-community/embeddinggemma-300m-ONNX";
@@ -90,7 +90,7 @@ function loadModel() {
 
 async function embed(query) {
     var loaded = await loadModel();
-    reportStatus("Embedding query…");
+    reportStatus("Embedding query…", "embedding_query");
     var input = (activeConfig.queryPrefix || "") + query;
     var tokens = await loaded.tokenizer([input], {
         padding: true,

@@ -7,14 +7,7 @@ module Jekyll
       def initialize(site, configuration)
         super(site, site.source, "assets", "search-runtime-config.js")
         self.data = { "layout" => nil, "sitemap" => false }
-        defaults = {
-          "indexUrl" => index_url(site, configuration.output),
-          "liveSearch" => configuration.live_search_config
-        }
-        defaults["relatedUrl"] = index_url(site, configuration.related_output) if configuration.related_enabled?
-        defaults["iconField"] = configuration.runtime_icon_field if configuration.runtime_icon_field
-        defaults["dropdown"] = configuration.dropdown_config if configuration.dropdown_enabled?
-        json = JSON.generate(defaults)
+        json = JSON.generate(runtime_settings(site, configuration))
         self.content = "window.clientSearchConfig = (function (generated, existing) {" \
                        "var liveSearch = Object.assign({}, generated.liveSearch, existing.liveSearch || {});" \
                        "var dropdown = Object.assign({}, generated.dropdown, existing.dropdown || {});" \
@@ -24,6 +17,17 @@ module Jekyll
       end
 
       private
+
+      def runtime_settings(site, configuration)
+        {
+          "indexUrl" => index_url(site, configuration.output),
+          "liveSearch" => configuration.live_search_config,
+          "relatedUrl" => (index_url(site, configuration.related_output) if configuration.related_enabled?),
+          "iconField" => configuration.runtime_icon_field,
+          "dropdown" => (configuration.dropdown_config if configuration.dropdown_enabled?),
+          "labels" => configuration.labels.runtime
+        }.reject { |key, value| value.nil? || (key == "labels" && value.empty?) }
+      end
 
       def index_url(site, output)
         parts = [site.baseurl, output].map { |part| part.to_s.gsub(%r{\A/+|/+$}, "") }.reject(&:empty?)
