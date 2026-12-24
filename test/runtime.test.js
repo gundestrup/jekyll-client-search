@@ -745,7 +745,7 @@ test("texts follow the page language, then the site default, then English", asyn
         "": { read_more: "Læs mere", results: "{count} resultater" },
         "de": { result: "{count} Treffer", loading_model: "Modell wird geladen…" }
     };
-    const window = createWindow(adapterSuites()[0], sampleIndex, "greenland", { labels: labels });
+    const window = createWindow(adapterSuites()[0], sampleIndex, "greenland", { labels });
     window.document.documentElement.lang = "de";
     await settle();
     assert.equal(window.document.querySelector("#search-status").textContent, "1 Treffer");

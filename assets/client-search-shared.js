@@ -37,9 +37,9 @@
      * then English. "{count}" is replaced by count.
      */
     function label(key, count) {
-        var sets = (window.clientSearchConfig && window.clientSearchConfig.labels) || {};
-        var set = sets[document.documentElement.lang] || sets[""] || {};
-        return (set[key] || LABELS[key]).replace("{count}", String(count));
+        var sets = window.clientSearchConfig?.labels;
+        var set = sets?.[document.documentElement.lang] || sets?.[""];
+        return (set?.[key] || LABELS[key]).replace("{count}", String(count));
     }
 
     function normalize(entry) {
@@ -79,5 +79,5 @@
         return normalized;
     }
 
-    window.ClientSearchShared = { normalize: normalize, coreFields: CORE_FIELDS, label: label };
+    window.ClientSearchShared = { normalize: normalize, coreFields: CORE_FIELDS, label };
 })();

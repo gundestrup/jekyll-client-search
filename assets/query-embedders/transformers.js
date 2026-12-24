@@ -14,7 +14,7 @@
     // `key` and `percent` let the search page show the text in its own language.
     function reportStatus(message, key, percent) {
         window.dispatchEvent(new CustomEvent("client-search:status", {
-            detail: { message: message, key: key, percent: percent }
+            detail: { message, key, percent }
         }));
     }
 

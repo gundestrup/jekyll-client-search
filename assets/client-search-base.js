@@ -49,11 +49,12 @@
             var liveSearchTimer = null;
             var renderVersion = 0;
             var activeStatusVersion = 0;
+            var label;
 
             if (!form || !input || !status || !results || !options.indexUrl) {
                 return;
             }
-            var label = window.ClientSearchShared.label;
+            label = window.ClientSearchShared.label;
             if (!adapter.available()) {
                 status.textContent = label("unavailable");
                 return;
@@ -250,11 +251,8 @@
             }
 
             function statusText(detail) {
-                if (!detail.key) {
-                    return detail.message;
-                }
-                var percent = Number.isFinite(detail.percent) ? " " + detail.percent + "%" : "";
-                return label(detail.key) + percent;
+                var percent = Number.isFinite(detail.percent) ? ` ${detail.percent}%` : "";
+                return detail.key ? label(detail.key) + percent : detail.message;
             }
 
             window.addEventListener("client-search:status", function (event) {

@@ -7,7 +7,7 @@ var inferenceQueue = Promise.resolve();
 var latestRequestId = null;
 
 function reportStatus(message, key, percent) {
-    self.postMessage({ type: "status", message: message, key: key, percent: percent });
+    self.postMessage({ type: "status", message, key, percent });
 }
 
 function configureRuntime(runtime) {
