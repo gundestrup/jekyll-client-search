@@ -49,12 +49,10 @@
             var liveSearchTimer = null;
             var renderVersion = 0;
             var activeStatusVersion = 0;
-            var label;
 
             if (!form || !input || !status || !results || !options.indexUrl) {
                 return;
             }
-            label = window.ClientSearchShared.label;
             if (!adapter.available()) {
                 status.textContent = label("unavailable");
                 return;
@@ -248,6 +246,10 @@
 
             function runRender() {
                 render().catch(showSearchError);
+            }
+
+            function label(key, count) {
+                return window.ClientSearchShared.label(key, count);
             }
 
             function statusText(detail) {
