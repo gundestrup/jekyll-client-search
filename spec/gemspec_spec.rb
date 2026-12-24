@@ -37,6 +37,11 @@ RSpec.describe "gem specification", :unit do
     )
   end
 
+  it "packages the translations and depends on the library that reads them" do
+    expect(specification.files).to include("locales/en.yml", "locales/da.yml")
+    expect(specification.runtime_dependencies.map(&:name)).to include("jekyll-i18n-flow")
+  end
+
   it "packages the project icon" do
     expect(specification.files).to include("docs/assets/icon.svg", "docs/assets/icon-256.png")
   end

@@ -31,9 +31,10 @@ Gem::Specification.new do |spec|
   }
 
   spec.required_ruby_version = ">= 3.3.0"
-  spec.files = Dir["lib/**/*", "assets/**/*", "README.md", "LICENSE", "CHANGELOG.md",
+  spec.files = Dir["lib/**/*", "assets/**/*", "locales/*.yml", "README.md", "LICENSE", "CHANGELOG.md",
                    "docs/assets/icon.svg", "docs/assets/icon-256.png", "NOTICE", "README.developer.md"]
   spec.require_paths = ["lib"]
 
   spec.add_dependency "jekyll", ">= 4.0", "< 5.0"
+  spec.add_dependency "jekyll-i18n-flow", "~> 0.1"
 end

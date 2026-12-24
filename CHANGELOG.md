@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.8.0 — 2026-12-24
+
+### Added
+
+- Danish texts are built in. A site or page with `lang: da` gets them without
+  any configuration; `client_search.labels` still overrides single texts, and
+  existing settings work as before.
+- `client_search.labels.contacting` translates the status shown while the
+  Ollama query embedder is contacted.
+
+### Changed
+
+- **Sites with `lang: da` switch from English to Danish**, including the
+  `Artikel` and `Side` result types. Check any CSS, script or test that relies
+  on the English texts.
+- Texts missing from a Danish `labels` set are now Danish instead of English.
+- An English page on a Danish site shows English texts; it used the site's
+  Danish `labels` before.
+- Dates in related articles follow `<html lang>` instead of the visitor's
+  browser language.
+- New runtime dependency: `jekyll-i18n-flow`.
+
+### Fixed
+
+- `<html lang="da-DK">` finds the texts for `da`.
+
 ## 0.7.0 — 2026-12-24
 
 ### Added

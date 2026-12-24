@@ -242,7 +242,7 @@ test("transformers worker coalesces queued queries and runs only the latest", as
     assert.equal(maxActive, 1);
 });
 
-test("Ollama API embedder posts the prefixed query and returns the vector", async function () {
+test("Ollama API embedder posts the prefixed query and returns the vector", async () => {
     const window = createWindow();
     let request;
     window.ClientSearchEmbedderConfig = {
@@ -258,9 +258,14 @@ test("Ollama API embedder posts the prefixed query and returns the vector", asyn
         };
     };
 
+    const statusKeys = [];
+    window.addEventListener("client-search:status", (event) => {
+        statusKeys.push(event.detail.key);
+    });
     window.eval(OLLAMA_SOURCE);
     const vector = await window.ClientSearchQueryEmbedder("glacier");
 
+    assert.deepEqual(statusKeys, ["contacting"]);
     assert.deepEqual(vector, [0.2, 0.4]);
     assert.equal(request.url, "https://ollama.example/api/embed");
     assert.equal(request.options.method, "POST");

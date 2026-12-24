@@ -43,9 +43,11 @@ which uses this gem through a local Bundler path dependency.
 - `lib/jekyll/client_search/dropdown_tag.rb` — `{% search_dropdown %}` Liquid
   tag for compact navbar live-search dropdown (supports `max:N`,
   `scripts_only`, `no_scripts` params)
-- `lib/jekyll/client_search/labels.rb` — visitor-facing texts and their
-  translations (`client_search.labels`); the browser's English texts live in
-  `assets/client-search-shared.js`
+- `locales/<language>.yml` — the gem's visitor-facing texts; a new language is
+  a new file, checked by `spec/labels_spec.rb`
+- `lib/jekyll/client_search/labels.rb` — picks a text by language and applies
+  `client_search.labels`, using `jekyll-i18n-flow`;
+  `assets/client-search-shared.js` holds a copy of the browser's English texts
 - `lib/jekyll/client_search/dropdown_configuration.rb` — validates optional
   compact dropdown settings (max_items, min_chars, debounce_ms, redirect_url)
 - `lib/jekyll/client_search/runtime_config_page.rb` — generates the

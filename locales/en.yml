@@ -1,0 +1,28 @@
+# The gem's texts in English. {count} is replaced in the browser.
+# Rendered by the Liquid tags:
+search: Search
+placeholder: Search…
+suggestions: Search suggestions
+related: Related articles
+related_sort: Sort related articles
+related_relevance: Most related
+related_newest: Newest
+
+# Shown by the browser scripts; client-search-shared.js holds a copy of these:
+read_more: Read more
+result: "{count} result"
+results: "{count} results"
+no_results: No articles found.
+prompt: Search articles by title, text, category, or tag.
+min_chars: Type at least {count} characters.
+waiting: Waiting to search…
+searching: Searching…
+loading: Loading search index…
+unavailable: Search is temporarily unavailable.
+contacting: Contacting semantic search…
+loading_model: Loading semantic model…
+embedding_query: Embedding query…
+
+# Result types, written to the index; sites rename them with type_labels:
+type_article: Article
+type_page: Page

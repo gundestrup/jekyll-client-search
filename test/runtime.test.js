@@ -756,3 +756,15 @@ test("texts follow the page language, then the site default, then English", asyn
     assert.equal(label("results", 2), "2 resultater");
     assert.equal(label("min_chars", 3), "Type at least 3 characters.");
 });
+
+test("page language matches regions and other spellings", async () => {
+    const labels = { "": { read_more: "Læs mere" }, "de": { read_more: "Mehr" }, "en": {} };
+    const window = createWindow(adapterSuites()[0], sampleIndex, "greenland", { labels });
+    await settle();
+    const label = window.ClientSearchShared.label;
+    [["de-AT", "Mehr"], ["DE_ch", "Mehr"], ["en-GB", "Read more"], ["fr", "Læs mere"], ["", "Læs mere"]]
+        .forEach(([lang, expected]) => {
+            window.document.documentElement.lang = lang;
+            assert.equal(label("read_more"), expected, lang);
+        });
+});
