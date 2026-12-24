@@ -25,8 +25,12 @@ module Jekyll
           "relatedUrl" => (index_url(site, configuration.related_output) if configuration.related_enabled?),
           "iconField" => configuration.runtime_icon_field,
           "dropdown" => (configuration.dropdown_config if configuration.dropdown_enabled?),
-          "labels" => configuration.labels.runtime
+          "labels" => configuration.labels.runtime(page_langs(site))
         }.reject { |key, value| value.nil? || (key == "labels" && value.empty?) }
+      end
+
+      def page_langs(site)
+        (site.pages + site.documents).map { |page| page.data["lang"] }
       end
 
       def index_url(site, output)

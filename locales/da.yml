@@ -1,0 +1,24 @@
+search: Søg
+placeholder: Søg…
+suggestions: Søgeforslag
+related: Relaterede artikler
+related_sort: Sortér relaterede artikler
+related_relevance: Mest relaterede
+related_newest: Nyeste
+
+read_more: Læs mere
+result: "{count} resultat"
+results: "{count} resultater"
+no_results: Ingen artikler fundet.
+prompt: Søg i titel, tekst, kategori eller tag.
+min_chars: Skriv mindst {count} tegn.
+waiting: Venter på at søge…
+searching: Søger…
+loading: Henter søgeindeks…
+unavailable: Søgningen er midlertidigt utilgængelig.
+contacting: Kontakter semantisk søgning…
+loading_model: Henter semantisk model…
+embedding_query: Behandler søgningen…
+
+type_article: Artikel
+type_page: Side

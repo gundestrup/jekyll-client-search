@@ -16,7 +16,8 @@
         "date", "date_timestamp", "embedding"
     ];
 
-    // English texts; client_search.labels in _config.yml overrides them.
+    // A copy of the English texts in locales/en.yml, for pages without a
+    // generated config. Other languages arrive in clientSearchConfig.labels.
     var LABELS = {
         read_more: "Read more",
         result: "{count} result",
@@ -28,17 +29,29 @@
         searching: "Searching…",
         loading: "Loading search index…",
         unavailable: "Search is temporarily unavailable.",
+        contacting: "Contacting semantic search…",
         loading_model: "Loading semantic model…",
         embedding_query: "Embedding query…"
     };
 
+    // The set for the page's language (<html lang>); "da-DK" also finds "da".
+    function labelSet(sets) {
+        var parts = document.documentElement.lang.toLowerCase().split(/[-_]/);
+        for (; parts.length > 0; parts.pop()) {
+            var set = sets[parts.join("-")];
+            if (set) {
+                return set;
+            }
+        }
+        return sets[""];
+    }
+
     /**
-     * Text for the page's language (<html lang>), then the site default,
-     * then English. "{count}" is replaced by count.
+     * Text for the page's language, then the site default, then English.
+     * "{count}" is replaced by count.
      */
     function label(key, count) {
-        var sets = window.clientSearchConfig?.labels;
-        var set = sets?.[document.documentElement.lang] || sets?.[""];
+        var set = labelSet(window.clientSearchConfig?.labels || {});
         return (set?.[key] || LABELS[key]).replace("{count}", String(count));
     }
 

@@ -159,3 +159,23 @@ test("renderItem returning null skips the item", async function () {
 
     assert.equal(window.document.querySelectorAll("#related-articles li").length, 1);
 });
+
+test("related dates use the page language and survive a missing or invalid one", async function () {
+    async function dateFor(lang) {
+        const window = createWindow(true);
+        window.Intl = Intl;
+        window.document.documentElement.lang = lang;
+        window.clientSearchConfig = { relatedUrl: "/search-relations.json" };
+        window.fetch = mockFetch({
+            "/articles/current/": [{ title: "A", url: "/a/", score: 1, date_timestamp: 1760000000 }]
+        });
+        window.eval(source);
+        await window.ClientSearchRelated.run();
+        return window.document.querySelector(".related-article-date").textContent;
+    }
+
+    assert.match(await dateFor("da"), /^\d+\. okt\. 2025$/);
+    assert.match(await dateFor("en-US"), /^Oct \d+, 2025$/);
+    assert.match(await dateFor(""), /2025/);
+    assert.match(await dateFor("da_DK"), /2025/);
+});

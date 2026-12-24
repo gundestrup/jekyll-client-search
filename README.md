@@ -144,45 +144,57 @@ See [Configuration reference](#configuration-reference) for all options.
 ### Result types and per-page switches
 
 Every result is labelled with its type, on the search page and in the
-dropdown: `Article` for posts, `Page` for pages, and the capitalised
-collection name for other collections. Rename or translate the labels, or turn
-them off:
+dropdown: `Article` for posts, `Page` for pages (in the site's language), and
+the capitalised collection name for other collections. Rename the labels, or
+turn them off:
 
 ```yaml
 client_search:
   type_labels:        # `false` shows no labels
-    article: Artikel
-    page: Side
+    article: News
+    documents: Document
 ```
 
 ### Translating the gem's texts
 
-`labels` replaces the English texts the gem shows visitors. Give one set for
-the whole site:
+The gem ships its texts in English and Danish. Set `lang` in `_config.yml`, or
+in a page's front matter, and the search form, the dropdown, status messages
+and related articles follow it:
+
+```yaml
+lang: da
+```
+
+`labels` replaces those texts with your own, or adds a language. Give one set
+for the whole site:
 
 ```yaml
 client_search:
   labels:
-    placeholder: "Søg…"
-    read_more: "Læs mere"
+    placeholder: "Find a trip…"
+    read_more: "Open"
 ```
 
-or one set per language. The page's `lang` picks the set, then the site's
-`lang`:
+or one set per language:
 
 ```yaml
 lang: da
 client_search:
   labels:
     da:
-      placeholder: "Søg…"
-      results: "{count} resultater"
+      placeholder: "Find en tur…"
     de:
       placeholder: "Suchen…"
+      results: "{count} Treffer"
 ```
 
+The page's `lang` picks the language, then the site's `lang`, then English. A
+page in a language without texts uses the site's language, and `da-DK` uses
+`da`. Texts you leave out use the gem's translation, or English when it has
+none. An unknown key stops the build.
+
 In the browser the language comes from `<html lang>`, so set it in your layout.
-Texts you leave out stay English, and an unknown key stops the build.
+Dates in related articles follow it too.
 
 | Key | English text |
 |---|---|
@@ -199,6 +211,7 @@ Texts you leave out stay English, and an unknown key stops the build.
 | `searching` | Searching… |
 | `loading` | Loading search index… |
 | `unavailable` | Search is temporarily unavailable. |
+| `contacting` | Contacting semantic search… |
 | `loading_model` | Loading semantic model… |
 | `embedding_query` | Embedding query… |
 | `related` | Related articles |
@@ -607,7 +620,7 @@ All options:
 | `related.minimum_similarity` | `0.55` | Cosine cutoff for semantic relations; no fixed relation count. |
 | `related.max_items` | `null` | Optional safety cap after cutoff; `null` keeps every matching relation. |
 | `related.index_model` | `embedding.model` | Ollama model for related-article similarity. May differ from the index model since relations never reach the browser. |
-| `labels` | `{}` | The gem's own texts, for the site or per language. See [Translating the gem's texts](#translating-the-gems-texts). |
+| `labels` | `{}` | Your own wording for the gem's texts, for the site or per language. See [Translating the gem's texts](#translating-the-gems-texts). |
 | `type_labels` | `{}` | Result label by type; `false` shows none. See [Result types](#result-types-and-per-page-switches). |
 | `related.collections` | `null` | Source names (collection labels, `pages`) that take part in related articles; `null` uses every indexed document. |
 | `semantic.index_model` | `embedding.model` | Ollama model whose vectors go into the index; must match the browser query model. |

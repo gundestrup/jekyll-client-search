@@ -14,12 +14,22 @@
         return "#";
     }
 
+    // The page's language, or the visitor's when <html lang> is missing or
+    // not a valid tag.
+    function pageLocale() {
+        try {
+            return Intl.getCanonicalLocales(document.documentElement.lang || [])[0];
+        } catch (_error) {
+            return undefined;
+        }
+    }
+
     function formatDate(timestamp) {
         if (!timestamp) {
             return "";
         }
         try {
-            return new Date(timestamp * 1000).toLocaleDateString(undefined, {
+            return new Date(timestamp * 1000).toLocaleDateString(pageLocale(), {
                 year: "numeric", month: "short", day: "numeric"
             });
         } catch (_error) {

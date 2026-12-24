@@ -16,19 +16,59 @@ RSpec.describe Jekyll::ClientSearch::Labels, :unit do
   it "applies one set to every language" do
     labels = described_class.new({ "search" => "Søg", "results" => "{count} fund" }, "da")
     expect(labels.html("search", "en")).to eq("Søg")
-    expect(labels.runtime).to eq("" => { "results" => "{count} fund" })
+    expect(labels.runtime["en"]).to eq("results" => "{count} fund")
+    expect(labels.runtime[""]).to include("results" => "{count} fund", "read_more" => "Læs mere")
   end
 
   it "picks the page language, then the site language, then English" do
     labels = described_class.new(sets, "da")
     expect(labels.html("search", "de")).to eq("Suchen")
     expect(labels.html("search", "fr")).to eq("Søg")
+    expect(labels.html("search", "en")).to eq("Search")
     expect(labels.html("suggestions", "de")).to eq("Search suggestions")
   end
 
   it "sends browser texts per language with the site language as default" do
-    expect(described_class.new(sets, "da").runtime)
-      .to eq("da" => { "read_more" => "Læs mere" }, "" => { "read_more" => "Læs mere" })
+    runtime = described_class.new(sets, "da").runtime
+    expect(runtime.keys).to contain_exactly("en", "de", "")
+    expect(runtime.values_at("en", "de")).to all(be_empty)
+    expect(runtime[""].keys).to match_array(described_class::RUNTIME_KEYS)
+  end
+
+  it "has complete translations" do
+    expect(Jekyll::I18nFlow::LocaleCheck.new(described_class::CATALOG).problems).to be_empty
+  end
+
+  it "keeps {count} in every translation that has it in English" do
+    described_class::CATALOG.languages.each do |lang|
+      texts = described_class::CATALOG.locale(lang)
+      expect(texts.select { |_key, text| text.include?("{count}") }.keys)
+        .to match_array(%w[result results min_chars]), lang
+    end
+  end
+
+  it "ships Danish without any configuration" do
+    labels = described_class.new(nil, "da_DK")
+    expect(labels.html("search")).to eq("Søg")
+    expect(labels.html("search", "en-GB")).to eq("Search")
+    expect(labels.types).to eq("article" => "Artikel", "page" => "Side")
+  end
+
+  it "falls back to English when neither language has texts" do
+    expect(described_class.new(nil, "ja").html("search", "fr")).to eq("Search")
+  end
+
+  it "sends the browser only languages the site uses" do
+    labels = described_class.new(nil, nil)
+    expect(labels.runtime([nil, "en", "fr"])).to eq({})
+    expect(labels.runtime(["da", "da", false]).keys).to contain_exactly("da", "")
+    expect(labels.runtime(["da"])).to include("da" => include("read_more" => "Læs mere"), "" => {})
+  end
+
+  it "keeps a site's own Danish texts and fills the rest in Danish" do
+    own = { "no_results" => "Ingen resultater.", "loading" => "Vent…" }
+    expect(described_class.new(own, "da").runtime[""])
+      .to include(own.merge("embedding_query" => "Behandler søgningen…"))
   end
 
   it "escapes HTML" do
@@ -36,15 +76,18 @@ RSpec.describe Jekyll::ClientSearch::Labels, :unit do
   end
 
   it "rejects anything but known texts" do
-    ["Søg", { "serch" => "Søg" }, { "search" => 1 }, { "da" => sets["da"], "search" => "Søg" }].each do |bad|
+    ["Søg", { "serch" => "Søg" }, { "type_page" => "Side" }, { "search" => 1 },
+     { "da" => sets["da"], "search" => "Søg" }].each do |bad|
       expect { described_class.new(bad, nil) }.to raise_error(Jekyll::Errors::FatalException, /labels/)
     end
   end
 
-  it "defines the same browser texts as the runtime script" do
+  it "has the same English texts as the runtime script" do
     script = File.read(File.expand_path("../assets/client-search-shared.js", __dir__))
-    keys = script[/var LABELS = \{(.*?)\};/m, 1].scan(/^\s+(\w+):/).flatten
-    expect(keys).to match_array(described_class::RUNTIME_KEYS)
+    lines = script[/var LABELS = \{(.*?)\};/m, 1].lines
+    copy = lines.filter_map { |line| line.strip.delete_suffix(",").split(": ", 2) if line.include?(": ") }
+                .to_h { |key, text| [key, JSON.parse(text)] }
+    expect(copy).to eq(described_class::ENGLISH.slice(*described_class::RUNTIME_KEYS))
   end
 
   it "translates all three tags by page language" do
@@ -64,7 +107,32 @@ RSpec.describe Jekyll::ClientSearch::Labels, :unit do
     jekyll_build(config: { "lang" => "da", "client_search" => { "labels" => sets } },
                  files: { "_posts/2026-01-01-a.md" => "---\ntitle: A\n---\nText" }) do |site, _output_files|
       page = site.pages.find { |candidate| candidate.url == "/assets/search-runtime-config.js" }
-      expect(page.content).to include('"labels":{"da":{"read_more":"Læs mere"}')
+      expect(page.content).to include('"":{"read_more":"Læs mere"')
+    end
+  end
+
+  it "follows the page language through layouts in a Danish and English site" do
+    form = "{% search_form no_scripts %}"
+    jekyll_build(
+      config: { "lang" => "da", "client_search" => { "include_pages" => true } },
+      files: { "_layouts/default.html" => "{{ content }}|#{form}",
+               "index.html" => "---\ntitle: Hjem\nlayout: default\n---\n#{form}",
+               "en.html" => "---\ntitle: Home\nlayout: default\nlang: en\n---\n#{form}",
+               "_posts/2026-01-01-a.md" => "---\ntitle: A\n---\nTekst" }
+    ) do |site, _output_files|
+      pages = site.pages.to_h { |page| [page.url, page.output] }
+      expect(pages.fetch("/").scan(">Søg</button>").size).to eq(2)
+      expect(pages.fetch("/en.html").scan(">Search</button>").size).to eq(2)
+
+      index = JSON.parse(site.pages.find { |page| page.url == "/search-index.json" }.content)
+      expect(index.map { |entry| entry["type_label"] }.uniq).to contain_exactly("Artikel", "Side")
+    end
+  end
+
+  it "changes nothing for a site without a language" do
+    jekyll_build(files: { "_posts/2026-01-01-a.md" => "---\ntitle: A\n---\nText" }) do |site, _output_files|
+      page = site.pages.find { |candidate| candidate.url == "/assets/search-runtime-config.js" }
+      expect(page.content).not_to include('"labels"')
     end
   end
 end

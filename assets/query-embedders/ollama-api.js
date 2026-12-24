@@ -6,9 +6,9 @@
     var apiUrl = config.apiUrl || "http://localhost:11434/api/embed";
     var activeController = null;
 
-    function reportStatus(message) {
+    function reportStatus(message, key) {
         window.dispatchEvent(new CustomEvent("client-search:status", {
-            detail: { message: message }
+            detail: { message, key }
         }));
     }
 
@@ -24,7 +24,7 @@
             controller.abort();
         }, timeoutMs);
         activeController = controller;
-        reportStatus("Contacting semantic search…");
+        reportStatus("Contacting semantic search…", "contacting");
 
         try {
             var response = await fetch(apiUrl, {
