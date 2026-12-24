@@ -37,13 +37,10 @@
     // The set for the page's language (<html lang>); "da-DK" also finds "da".
     function labelSet(sets) {
         var parts = document.documentElement.lang.toLowerCase().split(/[-_]/);
-        for (; parts.length > 0; parts.pop()) {
-            var set = sets[parts.join("-")];
-            if (set) {
-                return set;
-            }
+        while (parts.length > 0 && !sets[parts.join("-")]) {
+            parts.pop();
         }
-        return sets[""];
+        return sets[parts.join("-")];
     }
 
     /**

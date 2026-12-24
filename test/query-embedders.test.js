@@ -259,7 +259,7 @@ test("Ollama API embedder posts the prefixed query and returns the vector", asyn
     };
 
     const statusKeys = [];
-    window.addEventListener("client-search:status", function (event) {
+    window.addEventListener("client-search:status", (event) => {
         statusKeys.push(event.detail.key);
     });
     window.eval(OLLAMA_SOURCE);

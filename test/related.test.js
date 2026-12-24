@@ -160,7 +160,7 @@ test("renderItem returning null skips the item", async function () {
     assert.equal(window.document.querySelectorAll("#related-articles li").length, 1);
 });
 
-test("related dates use the page language and survive a missing or invalid one", async function () {
+test("related dates use the page language and survive a missing or invalid one", async () => {
     async function dateFor(lang) {
         const window = createWindow(true);
         window.Intl = Intl;
