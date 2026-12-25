@@ -1,0 +1,24 @@
+search: Suchen
+placeholder: Suchen…
+suggestions: Suchvorschläge
+related: Verwandte Artikel
+related_sort: Verwandte Artikel sortieren
+related_relevance: Relevanteste
+related_newest: Neueste
+
+read_more: Weiterlesen
+result: "{count} Ergebnis"
+results: "{count} Ergebnisse"
+no_results: Keine Artikel gefunden.
+prompt: Suche nach Titel, Text, Kategorie oder Schlagwort.
+min_chars: Mindestens {count} Zeichen eingeben.
+waiting: Suche startet gleich…
+searching: Suche läuft…
+loading: Suchindex wird geladen…
+unavailable: Die Suche ist vorübergehend nicht verfügbar.
+contacting: Verbindung zur semantischen Suche…
+loading_model: Semantisches Modell wird geladen…
+embedding_query: Suchanfrage wird verarbeitet…
+
+type_article: Artikel
+type_page: Seite

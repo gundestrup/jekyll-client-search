@@ -1,0 +1,24 @@
+search: Buscar
+placeholder: Buscar…
+suggestions: Sugerencias de búsqueda
+related: Artículos relacionados
+related_sort: Ordenar artículos relacionados
+related_relevance: Más relacionados
+related_newest: Más recientes
+
+read_more: Leer más
+result: "{count} resultado"
+results: "{count} resultados"
+no_results: No se han encontrado artículos.
+prompt: Busca por título, texto, categoría o etiqueta.
+min_chars: Escribe al menos {count} caracteres.
+waiting: Esperando para buscar…
+searching: Buscando…
+loading: Cargando el índice de búsqueda…
+unavailable: La búsqueda no está disponible en este momento.
+contacting: Conectando con la búsqueda semántica…
+loading_model: Cargando el modelo semántico…
+embedding_query: Procesando la búsqueda…
+
+type_article: Artículo
+type_page: Página

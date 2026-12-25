@@ -1,0 +1,24 @@
+search: Rechercher
+placeholder: Rechercher…
+suggestions: Suggestions de recherche
+related: Articles similaires
+related_sort: Trier les articles similaires
+related_relevance: Les plus pertinents
+related_newest: Les plus récents
+
+read_more: Lire la suite
+result: "{count} résultat"
+results: "{count} résultats"
+no_results: Aucun article trouvé.
+prompt: Recherchez par titre, texte, catégorie ou mot-clé.
+min_chars: Saisissez au moins {count} caractères.
+waiting: En attente de la recherche…
+searching: Recherche en cours…
+loading: Chargement de l’index de recherche…
+unavailable: La recherche est momentanément indisponible.
+contacting: Connexion à la recherche sémantique…
+loading_model: Chargement du modèle sémantique…
+embedding_query: Traitement de la recherche…
+
+type_article: Article
+type_page: Page
