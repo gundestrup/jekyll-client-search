@@ -51,10 +51,19 @@
         parent.appendChild(span);
     }
 
+    function renderMeta(item) {
+        var meta = document.createElement("div");
+        meta.className = "related-article-meta";
+        appendMeta(meta, "related-article-date", formatDate(item.date_timestamp));
+        appendMeta(meta, "related-article-tags", (item.shared_tags || []).join(", "));
+        appendMeta(meta, "related-article-categories", (item.shared_categories || []).join(", "));
+        return meta;
+    }
+
     function defaultRenderItem(item) {
         var entry = document.createElement("li");
         var link = document.createElement("a");
-        var meta = document.createElement("div");
+        var meta = renderMeta(item);
         entry.className = "related-article-item";
 
         link.href = safeUrl(item.url);
@@ -62,10 +71,6 @@
         link.className = "related-article-link";
         entry.appendChild(link);
 
-        meta.className = "related-article-meta";
-        appendMeta(meta, "related-article-date", formatDate(item.date_timestamp));
-        appendMeta(meta, "related-article-tags", (item.shared_tags || []).join(", "));
-        appendMeta(meta, "related-article-categories", (item.shared_categories || []).join(", "));
         if (meta.hasChildNodes()) {
             entry.appendChild(meta);
         }
