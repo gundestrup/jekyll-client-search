@@ -53,15 +53,15 @@
 
     function defaultRenderItem(item) {
         var entry = document.createElement("li");
+        var link = document.createElement("a");
+        var meta = document.createElement("div");
         entry.className = "related-article-item";
 
-        var link = document.createElement("a");
         link.href = safeUrl(item.url);
         link.textContent = item.title || item.url;
         link.className = "related-article-link";
         entry.appendChild(link);
 
-        var meta = document.createElement("div");
         meta.className = "related-article-meta";
         appendMeta(meta, "related-article-date", formatDate(item.date_timestamp));
         appendMeta(meta, "related-article-tags", (item.shared_tags || []).join(", "));

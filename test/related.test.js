@@ -96,7 +96,7 @@ test("default rendering includes date, shared tags, and excerpt when present", a
     assert.equal(firstItem.querySelector(".related-article-tags").textContent, "greenland");
 });
 
-test("date, tags and categories share a line of their own, separated", async function () {
+test("date, tags and categories share a line of their own, separated", async () => {
     async function metaTexts(item) {
         const window = createWindow(true);
         window.fetch = mockFetch({ "/articles/current/": [Object.assign({ title: "A", url: "/a/" }, item)] });
@@ -104,7 +104,7 @@ test("date, tags and categories share a line of their own, separated", async fun
         await window.ClientSearchRelated.run({ relationsUrl: "/r.json" });
         const entry = window.document.querySelector(".related-article-item");
         assert.equal(entry.firstChild.textContent, "A");
-        return Array.from(entry.children).slice(1).map(function (child) { return child.textContent; });
+        return Array.from(entry.children).slice(1).map((child) => child.textContent);
     }
 
     const all = await metaTexts({ date_timestamp: 1, shared_tags: ["x", "y"], shared_categories: ["nyheder"] });
