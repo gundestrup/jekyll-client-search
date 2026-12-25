@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **The gem's texts in Spanish, German and French.** Set `lang` to `es`, `de` or
+  `fr`. A site's own `labels` still win.
+
+### Changed
+
+- Sites and pages in these languages get translated texts instead of the site
+  language's or English ones, also for texts missing in their own `labels`.
+
 ## 0.8.2 — 2026-12-25
 
 ### Fixed

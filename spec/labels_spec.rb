@@ -23,15 +23,16 @@ RSpec.describe Jekyll::ClientSearch::Labels, :unit do
   it "picks the page language, then the site language, then English" do
     labels = described_class.new(sets, "da")
     expect(labels.html("search", "de")).to eq("Suchen")
-    expect(labels.html("search", "fr")).to eq("Søg")
+    expect(labels.html("search", "ja")).to eq("Søg")
     expect(labels.html("search", "en")).to eq("Search")
-    expect(labels.html("suggestions", "de")).to eq("Search suggestions")
+    expect(labels.html("suggestions", "de")).to eq("Suchvorschläge")
   end
 
   it "sends browser texts per language with the site language as default" do
     runtime = described_class.new(sets, "da").runtime
     expect(runtime.keys).to contain_exactly("en", "de", "")
-    expect(runtime.values_at("en", "de")).to all(be_empty)
+    expect(runtime["en"]).to be_empty
+    expect(runtime["de"]).to include("read_more" => "Weiterlesen")
     expect(runtime[""].keys).to match_array(described_class::RUNTIME_KEYS)
   end
 
@@ -54,13 +55,18 @@ RSpec.describe Jekyll::ClientSearch::Labels, :unit do
     expect(labels.types).to eq("article" => "Artikel", "page" => "Side")
   end
 
+  it "ships Spanish, German and French" do
+    texts = %w[es de-AT fr_CA].map { |lang| described_class.new(nil, lang).html("related") }
+    expect(texts).to eq(["Artículos relacionados", "Verwandte Artikel", "Articles similaires"])
+  end
+
   it "falls back to English when neither language has texts" do
-    expect(described_class.new(nil, "ja").html("search", "fr")).to eq("Search")
+    expect(described_class.new(nil, "ja").html("search", "ko")).to eq("Search")
   end
 
   it "sends the browser only languages the site uses" do
     labels = described_class.new(nil, nil)
-    expect(labels.runtime([nil, "en", "fr"])).to eq({})
+    expect(labels.runtime([nil, "en", "ja"])).to eq({})
     expect(labels.runtime(["da", "da", false]).keys).to contain_exactly("da", "")
     expect(labels.runtime(["da"])).to include("da" => include("read_more" => "Læs mere"), "" => {})
   end

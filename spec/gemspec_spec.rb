@@ -38,7 +38,7 @@ RSpec.describe "gem specification", :unit do
   end
 
   it "packages the translations and depends on the library that reads them" do
-    expect(specification.files).to include("locales/en.yml", "locales/da.yml")
+    expect(specification.files).to include(*%w[da de en es fr].map { |lang| "locales/#{lang}.yml" })
     expect(specification.runtime_dependencies.map(&:name)).to include("jekyll-i18n-flow")
   end
 

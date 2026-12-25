@@ -157,8 +157,8 @@ client_search:
 
 ### Translating the gem's texts
 
-The gem ships its texts in English and Danish. Set `lang` in `_config.yml`, or
-in a page's front matter, and the search form, the dropdown, status messages
+The gem ships its texts in Danish, English, French, German and Spanish. Set
+`lang` in `_config.yml`, or in a page's front matter, and the search form, the dropdown, status messages
 and related articles follow it:
 
 ```yaml
