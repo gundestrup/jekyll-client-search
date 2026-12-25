@@ -17,14 +17,17 @@ module Jekyll
 
       SYNTAX = /\A(max:(\d+))?\s*(scripts_only|no_scripts)?\z/
 
+      # Dropdowns rendered so far on each page. Keyed by the page object, which
+      # Jekyll shares between a page and its layouts; Liquid's registers belong
+      # to one template and would number the page and its layout alike.
+      PAGE_COUNTS = ObjectSpace::WeakMap.new
+
       def initialize(tag_name, markup, tokens)
         super
         # No validation here: `{% comment %}` still parses nested tags, so
         # `initialize` runs on commented-out tags. Validate in `render` —
         # a bad tag inside a comment must not break the build.
         @markup = markup.to_s.strip
-        @input_id = "cs-dropdown-input-#{object_id}"
-        @results_id = "cs-dropdown-results-#{object_id}"
       end
 
       def render(context)
@@ -35,7 +38,7 @@ module Jekyll
         configuration = Configuration.new(site)
         return "" unless configuration.dropdown_enabled?
 
-        render_mode(configuration, site, configuration.labels.for_page(context))
+        render_mode(configuration, context)
       end
 
       private
@@ -64,36 +67,44 @@ module Jekyll
         config_hash != false && config_hash["enabled"] != false
       end
 
-      def render_mode(configuration, site, text)
-        baseurl = site.config["baseurl"].to_s.gsub(%r{\A/+|/+$}, "")
+      def render_mode(configuration, context)
+        baseurl = context.registers[:site].config["baseurl"].to_s.gsub(%r{\A/+|/+$}, "")
         prefix = baseurl.empty? ? "" : "/#{baseurl}"
-        max = resolve_max(configuration)
-
-        form_html = build_form(max, text)
-        return form_html if @mode == "no_scripts"
-
         scripts = script_tags(configuration, prefix, "client-search-dropdown.js")
         return scripts if @mode == "scripts_only"
 
+        form_html = build_form(resolve_max(configuration), configuration.labels.for_page(context),
+                               next_number(context))
+        return form_html if @mode == "no_scripts"
+
         "#{form_html}\n#{scripts}"
+      end
+
+      # 1 for the first dropdown on a page, then 2 and so on: unique on the
+      # page and the same in every build.
+      def next_number(context)
+        page = context.registers[:page] || context
+        PAGE_COUNTS[page] = (PAGE_COUNTS[page] || 0) + 1
       end
 
       def resolve_max(configuration)
         @max_items || configuration.dropdown_max_items
       end
 
-      def build_form(max, text)
+      def build_form(max, text, number)
+        input_id = "cs-dropdown-input-#{number}"
+        results_id = "cs-dropdown-results-#{number}"
         <<~HTML
           <div class="client-search-dropdown" data-client-search-dropdown>
             <form role="search" autocomplete="off" data-cs-dropdown-form>
-              <label class="sr-only" for="#{@input_id}">#{text.call('search')}</label>
-              <input id="#{@input_id}" type="search" name="q" role="combobox"
+              <label class="sr-only" for="#{input_id}">#{text.call('search')}</label>
+              <input id="#{input_id}" type="search" name="q" role="combobox"
                      aria-autocomplete="list" aria-haspopup="listbox"
                      placeholder="#{text.call('placeholder')}" autocomplete="off"
-                     aria-expanded="false" aria-controls="#{@results_id}"
+                     aria-expanded="false" aria-controls="#{results_id}"
                      data-cs-dropdown-input>
             </form>
-            <div id="#{@results_id}" role="listbox" aria-label="#{text.call('suggestions')}"
+            <div id="#{results_id}" role="listbox" aria-label="#{text.call('suggestions')}"
                  aria-hidden="true">
               <ul role="presentation" aria-hidden="true"
                   data-cs-dropdown-results data-max-items="#{max}"></ul>

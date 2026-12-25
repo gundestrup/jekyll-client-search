@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- `{% search_dropdown %}` uses the same HTML ids in every build:
+  `cs-dropdown-input-1`, then `-2` for the next one on the page. The numbers were
+  random, so every page with a dropdown changed in every build and was uploaded
+  again on every deploy.
+
 ## 0.8.0 — 2026-12-24
 
 ### Added
