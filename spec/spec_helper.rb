@@ -6,6 +6,8 @@ require "simplecov-cobertura" if ENV["CI"]
 SimpleCov.start do
   enable_coverage :branch
   skip "/spec/"
+  # The gemspec loads it before SimpleCov starts, so tests can never cover it.
+  skip "lib/jekyll/client_search/version.rb"
   cover "lib/**/*.rb"
   minimum_coverage line: 85, branch: 75 if ENV["CI"] || ENV["COVERAGE"]
   if ENV["CI"]
