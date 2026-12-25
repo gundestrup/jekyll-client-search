@@ -1,13 +1,22 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Related articles: shared tags and categories are on the line with the date,
+  as the README shows, separated by "·". They ran together with the title on
+  sites without CSS for them. CSS that expects them directly in
+  `.related-article-item` must look in `.related-article-meta` instead.
+
 ## 0.8.1 — 2026-12-25
 
 ### Fixed
 
 - `{% search_dropdown %}` uses the same HTML ids in every build:
-  `cs-dropdown-input-1`, then `-2` for the next one on the page. The numbers were
-  random, so every page with a dropdown changed in every build and was uploaded
-  again on every deploy.
+  `cs-dropdown-input-1`, then `-2` for the next one on the page. The numbers could
+  change with the site's plugins or templates, and then every page with a dropdown
+  changed.
 
 ## 0.8.0 — 2026-12-24
 

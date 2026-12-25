@@ -1033,7 +1033,7 @@ excerpt (when those fields are present in the JSON):
   <li class="related-article-item">
     <a class="related-article-link" href="/article/">Article title</a>
     <div class="related-article-meta">
-      <span class="related-article-date">Jan 1, 2026</span>
+      <span class="related-article-date">Jan 1, 2026</span> ·
       <span class="related-article-tags">greenland, travel</span>
     </div>
     <p class="related-article-excerpt">Short excerpt...</p>

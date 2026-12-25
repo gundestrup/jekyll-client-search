@@ -44,6 +44,10 @@
         var span = document.createElement("span");
         span.className = className;
         span.textContent = text;
+        // Readable without any CSS from the site.
+        if (parent.hasChildNodes()) {
+            parent.append(" \u00b7 ");
+        }
         parent.appendChild(span);
     }
 
@@ -57,23 +61,12 @@
         link.className = "related-article-link";
         entry.appendChild(link);
 
-        var metaParts = [];
-        if (item.date_timestamp) {
-            var dateSpan = document.createElement("span");
-            dateSpan.className = "related-article-date";
-            dateSpan.textContent = formatDate(item.date_timestamp);
-            metaParts.push(dateSpan);
-        }
-        if (Array.isArray(item.shared_tags) && item.shared_tags.length) {
-            appendMeta(entry, "related-article-tags", item.shared_tags.join(", "));
-        }
-        if (Array.isArray(item.shared_categories) && item.shared_categories.length) {
-            appendMeta(entry, "related-article-categories", item.shared_categories.join(", "));
-        }
-        if (metaParts.length) {
-            var meta = document.createElement("div");
-            meta.className = "related-article-meta";
-            metaParts.forEach(function (el) { meta.appendChild(el); });
+        var meta = document.createElement("div");
+        meta.className = "related-article-meta";
+        appendMeta(meta, "related-article-date", formatDate(item.date_timestamp));
+        appendMeta(meta, "related-article-tags", (item.shared_tags || []).join(", "));
+        appendMeta(meta, "related-article-categories", (item.shared_categories || []).join(", "));
+        if (meta.hasChildNodes()) {
             entry.appendChild(meta);
         }
 

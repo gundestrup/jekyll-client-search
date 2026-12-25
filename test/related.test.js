@@ -96,6 +96,24 @@ test("default rendering includes date, shared tags, and excerpt when present", a
     assert.equal(firstItem.querySelector(".related-article-tags").textContent, "greenland");
 });
 
+test("date, tags and categories share a line of their own, separated", async function () {
+    async function metaTexts(item) {
+        const window = createWindow(true);
+        window.fetch = mockFetch({ "/articles/current/": [Object.assign({ title: "A", url: "/a/" }, item)] });
+        window.eval(source);
+        await window.ClientSearchRelated.run({ relationsUrl: "/r.json" });
+        const entry = window.document.querySelector(".related-article-item");
+        assert.equal(entry.firstChild.textContent, "A");
+        return Array.from(entry.children).slice(1).map(function (child) { return child.textContent; });
+    }
+
+    const all = await metaTexts({ date_timestamp: 1, shared_tags: ["x", "y"], shared_categories: ["nyheder"] });
+    assert.equal(all.length, 1);
+    assert.match(all[0], /1970 · x, y · nyheder$/);
+    assert.deepEqual(await metaTexts({ shared_categories: ["nyheder"] }), ["nyheder"]);
+    assert.deepEqual(await metaTexts({ shared_tags: [], shared_categories: [] }), []);
+});
+
 test("renderItem callback overrides default rendering", async function () {
     const window = createWindow(true);
     window.fetch = mockFetch(sampleRelations);
