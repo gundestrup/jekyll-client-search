@@ -60,6 +60,24 @@ RSpec.describe Jekyll::ClientSearch::Labels, :unit do
     expect(texts).to eq(["Artículos relacionados", "Verwandte Artikel", "Articles similaires"])
   end
 
+  it "ships Arabic, Hindi and Chinese" do
+    texts = %w[ar-EG hi zh_CN].map { |lang| described_class.new(nil, lang).html("related") }
+    expect(texts).to eq(["مقالات ذات صلة", "संबंधित लेख", "相关文章"])
+  end
+
+  { "ar" => /\p{Arabic}/, "hi" => /\p{Devanagari}/, "zh" => /\p{Han}/ }.each do |lang, script|
+    it "has every #{lang} text in the language's own script" do
+      expect(described_class::CATALOG.locale(lang).values).to all(match(script))
+    end
+  end
+
+  # The browser only knows "one" and "more"; Arabic has six forms. Its texts
+  # name what is counted first ("number of results: 3"), which fits any number.
+  it "puts Arabic numbers last, where they need no plural forms" do
+    texts = described_class::CATALOG.locale("ar").values_at("result", "results", "min_chars")
+    expect(texts).to all(match(/: \{count\}\.?\z/))
+  end
+
   it "falls back to English when neither language has texts" do
     expect(described_class.new(nil, "ja").html("search", "ko")).to eq("Search")
   end

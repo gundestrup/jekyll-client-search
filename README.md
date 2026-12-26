@@ -157,9 +157,10 @@ client_search:
 
 ### Translating the gem's texts
 
-The gem ships its texts in Danish, English, French, German and Spanish. Set
-`lang` in `_config.yml`, or in a page's front matter, and the search form, the dropdown, status messages
-and related articles follow it:
+The gem ships its texts in Arabic, Chinese (simplified), Danish, English,
+French, German, Hindi and Spanish. Set `lang` in `_config.yml`, or in a page's
+front matter, and the search form, the dropdown, status messages and related
+articles follow it:
 
 ```yaml
 lang: da
@@ -218,6 +219,13 @@ Dates in related articles follow it too.
 | `related_sort` | Sort related articles |
 | `related_relevance` | Most related |
 | `related_newest` | Newest |
+
+#### Help improve a translation
+
+No native speaker has checked the Arabic, Chinese, French, German, Hindi and
+Spanish texts yet. If something sounds wrong in your language, correct the file
+in [`locales/`](locales) and open a pull request, or describe it in
+an [issue](https://github.com/gundestrup/jekyll-client-search/issues).
 
 ### Searching per page
 
