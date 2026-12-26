@@ -1,0 +1,24 @@
+search: بحث
+placeholder: ابحث…
+suggestions: اقتراحات البحث
+related: مقالات ذات صلة
+related_sort: ترتيب المقالات ذات الصلة
+related_relevance: الأكثر صلة
+related_newest: الأحدث
+
+read_more: اقرأ المزيد
+result: "عدد النتائج: {count}"
+results: "عدد النتائج: {count}"
+no_results: لم يتم العثور على مقالات.
+prompt: ابحث في المقالات حسب العنوان أو النص أو التصنيف أو الوسم.
+min_chars: "الحد الأدنى لعدد الأحرف: {count}."
+waiting: في انتظار البحث…
+searching: جارٍ البحث…
+loading: جارٍ تحميل فهرس البحث…
+unavailable: البحث غير متاح مؤقتًا.
+contacting: جارٍ الاتصال بالبحث الدلالي…
+loading_model: جارٍ تحميل النموذج الدلالي…
+embedding_query: تجري معالجة البحث…
+
+type_article: مقال
+type_page: صفحة

@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **The gem's texts in Arabic, Simplified Chinese and Hindi.** Set `lang` to
+  `ar`, `zh` or `hi`. A site's own `labels` still win.
+
+### Changed
+
+- Sites and pages in these languages get translated texts instead of the site
+  language's or English ones, also for texts missing in their own `labels`.
+
 ## 0.9.0 — 2026-12-25
 
 ### Added

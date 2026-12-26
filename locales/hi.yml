@@ -1,0 +1,24 @@
+search: खोजें
+placeholder: खोजें…
+suggestions: खोज सुझाव
+related: संबंधित लेख
+related_sort: संबंधित लेखों का क्रम
+related_relevance: सबसे अधिक संबंधित
+related_newest: नवीनतम
+
+read_more: और पढ़ें
+result: "{count} परिणाम"
+results: "{count} परिणाम"
+no_results: कोई लेख नहीं मिला।
+prompt: शीर्षक, पाठ, श्रेणी या टैग से लेख खोजें।
+min_chars: कम से कम {count} अक्षर लिखें।
+waiting: खोज की प्रतीक्षा में…
+searching: खोज जारी है…
+loading: खोज सूचकांक लोड हो रहा है…
+unavailable: खोज अभी उपलब्ध नहीं है।
+contacting: सिमेंटिक खोज से संपर्क हो रहा है…
+loading_model: सिमेंटिक मॉडल लोड हो रहा है…
+embedding_query: खोज पर काम हो रहा है…
+
+type_article: लेख
+type_page: पृष्ठ

@@ -1,0 +1,24 @@
+search: 搜索
+placeholder: 搜索…
+suggestions: 搜索建议
+related: 相关文章
+related_sort: 相关文章排序
+related_relevance: 最相关
+related_newest: 最新
+
+read_more: 阅读更多
+result: "{count} 条结果"
+results: "{count} 条结果"
+no_results: 未找到文章。
+prompt: 按标题、正文、分类或标签搜索文章。
+min_chars: 请至少输入 {count} 个字符。
+waiting: 等待搜索…
+searching: 正在搜索…
+loading: 正在加载搜索索引…
+unavailable: 搜索暂时不可用。
+contacting: 正在连接语义搜索…
+loading_model: 正在加载语义模型…
+embedding_query: 正在处理搜索内容…
+
+type_article: 文章
+type_page: 页面
