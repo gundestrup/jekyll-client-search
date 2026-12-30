@@ -1193,7 +1193,7 @@ The sections below show the manual `<script>` setup for each engine.
 </form>
 <div id="search-status" aria-live="polite"></div>
 <div id="search-results"></div>
-<script src="https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.min.js"
+<script src="https://cdn.jsdelivr.net/npm/minisearch@7.3.0/dist/umd/index.min.js"
         crossorigin="anonymous" defer></script>
 <script src="/assets/search-runtime-config.js" defer></script>
 <script src="/assets/client-search-base.js" defer></script>

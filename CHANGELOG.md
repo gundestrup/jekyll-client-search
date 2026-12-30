@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- The default CDN address for MiniSearch is now 7.3.0 (was 7.2.0), which fixes
+  ranking after documents are discarded or replaced. Sites that set
+  `engine_url` or `engine_sri` are not changed by this; with `engine_sri` and no
+  `engine_url`, update the hash.
+
 ## 0.10.1 — 2026-12-30
 
 ### Fixed
