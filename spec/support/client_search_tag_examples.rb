@@ -17,7 +17,7 @@ RSpec.shared_examples "a client-search Liquid tag" do |tag_name:, form_marker:, 
   it "renders tag markup + scripts for minisearch with default CDN URL" do
     html = render_tag("", minisearch_config)
     markers = [form_marker, results_marker, *extra_markers,
-               "minisearch@7.2.0/dist/umd/index.min.js",
+               "minisearch@7.3.0/dist/umd/index.min.js",
                "search-runtime-config.js", "client-search-shared.js",
                tag_asset, "adapters/minisearch.js"]
     markers.each { |marker| expect(html).to include(marker) }

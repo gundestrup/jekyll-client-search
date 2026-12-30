@@ -11,7 +11,7 @@ module Jekyll
       ENGINES = %w[minisearch elasticlunr semantic].freeze
 
       ENGINE_CDN_URLS = {
-        "minisearch" => "https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.min.js",
+        "minisearch" => "https://cdn.jsdelivr.net/npm/minisearch@7.3.0/dist/umd/index.min.js",
         "elasticlunr" => "https://cdn.jsdelivr.net/npm/elasticlunr@0.9.5/elasticlunr.min.js",
         "semantic" => nil
       }.freeze
