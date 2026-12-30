@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.10.1 — 2026-12-30
+
+### Fixed
+
+- `bundle-audit` gate: `nokogiri` bumped 1.19.7 → 1.20.0 for three
+  high-severity GHSAs (GHSA-6hw9-9f4r-6qjx, GHSA-gqcm-cgjr-rj43,
+  GHSA-m2m9-x8hc-cr69). Transitive dev-dep; fix is >=1.19.8.
+
+### Changed
+
+- Dev-tooling bumps: `minimatch` 11.0.10 → 11.0.31, npm group (3 updates),
+  github-actions group (2 updates). No user-facing changes.
+
 ## 0.10.0 — 2026-12-26
 
 ### Added
